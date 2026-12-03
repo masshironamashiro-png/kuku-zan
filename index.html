@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>九九斬（くくざん）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --washi: #F7F1E3;
+      --washi-dark: #EAE0CA;
+      --sumi: #1E1B18;
+      --sumi-soft: #3D3630;
+      --shu: #C83E2B;
+      --shu-dark: #962819;
+      --kin: #D99B26;
+      --ai: #2B5B6C;
+      --take: #3E6B48;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--washi);
+      background-image:
+        radial-gradient(rgba(200, 62, 43, 0.05) 1px, transparent 1px),
+        radial-gradient(rgba(30, 27, 24, 0.05) 1px, transparent 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: var(--sumi);
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .font-wafu {
+      font-family: 'Shippori Mincho', serif;
+    }
+
+    .app-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wafu-panel {
+      background: rgba(255, 252, 245, 0.96);
+      border: 2px solid #CBB994;
+      border-radius: 20px;
+      box-shadow: 0 4px 0 rgba(30, 27, 24, 0.12);
+    }
+
+    /* 円形数字パッド（296px × 296px 基準） */
+    .circle-pad {
+      position: relative;
+      width: 296px;
+      height: 296px;
+      margin: 0 auto;
+      border-radius: 9999px;
+      background:
+        radial-gradient(circle at center, rgba(200, 62, 43, 0.07) 0%, rgba(200, 62, 43, 0.07) 44%, transparent 44.5%),
+        radial-gradient(circle at center, #FFFDF8 0%, #F4EBD6 74%, #E3D3B0 100%);
+      border: 3px solid #B8A276;
+      box-shadow:
+        inset 0 0 18px rgba(139, 107, 74, 0.18),
+        0 6px 0 rgba(30, 27, 24, 0.16);
+    }
+
+    .circle-ring-guide {
+      position: absolute;
+      inset: 14px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(139, 107, 74, 0.35);
+      pointer-events: none;
+    }
+
+    .num-key {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      margin-left: -25px;
+      margin-top: -25px;
+      border-radius: 9999px;
+      background: #FFFDF9;
+      border: 2px solid #8C744A;
+      box-shadow: 0 3px 0 #6E5834;
+      color: var(--sumi);
+      font-size: 20px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.1s ease;
+    }
+
+    .num-key:active {
+      transform: translateY(2px) scale(0.95);
+      box-shadow: 0 1px 0 #6E5834;
+      background: #FFF0D4;
+    }
+
+    .zan-center-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 102px;
+      height: 102px;
+      margin-left: -51px;
+      margin-top: -51px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #E4533E, #B92D1B 75%, #8A1E10);
+      border: 4px solid #F7E3B5;
+      box-shadow:
+        0 5px 0 #6E150A,
+        0 8px 18px rgba(185, 45, 27, 0.35);
+      color: #FFFDF7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.08s ease, filter 0.1s ease;
+    }
+
+    .zan-center-btn:active {
+      transform: translateY(3px) scale(0.96);
+      box-shadow: 0 2px 0 #6E150A;
+      filter: brightness(1.06);
+    }
+
+    /* 斬撃＆揺れアニメーション */
+    @keyframes slashSweep {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-32deg) scaleX(0.2);
+      }
+      25% {
+        opacity: 1;
+        transform: translate(-50%, -50%) rotate(-32deg) scaleX(1.15);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) rotate(-32deg) scaleX(1.35);
+      }
+    }
+
+    .slash-beam {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 220px;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, #FFFDF5 25%, #FFD166 55%, #FF4D36 85%, transparent);
+      box-shadow: 0 0 16px #FF8C42, 0 0 30px #FF3B24;
+      pointer-events: none;
+      animation: slashSweep 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes arenaShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px) rotate(-0.6deg); }
+      45% { transform: translateX(6px) rotate(0.6deg); }
+      70% { transform: translateX(-3px); }
+    }
+
+    .arena-shake {
+      animation: arenaShake 0.24s ease-out;
+    }
+
+    @keyframes missShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .miss-shake {
+      animation: missShake 0.25s ease-out;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -36px) scale(1.12); }
+    }
+
+    .float-popup {
+      position: absolute;
+      left: 50%;
+      top: 28%;
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: 900;
+      animation: floatUp 0.65s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap px-3.5 py-3">
+    <!-- ヘッダー -->
+    <header class="flex items-center justify-between bg-[#1E1B18] text-[#F7F1E3] px-4 py-2.5 rounded-2xl border-2 border-[#C83E2B] shadow-[0_3px_0_rgba(0,0,0,0.2)]">
+      <button type="button" id="homeLogoBtn" class="flex items-center gap-2 text-left">
+        <span class="text-xl leading-none" aria-hidden="true">⚔️</span>
+        <div>
+          <div class="font-wafu font-extrabold text-base tracking-wider leading-none">九九斬</div>
+          <div class="text-[10px] text-[#E6C98B] mt-0.5">くくざん・和風討伐</div>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5">
+        <button
+          type="button"
+          id="soundToggleBtn"
+          class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[#342E29] text-[#F7F1E3] border border-[#5A4F46]"
+          aria-label="音の切り替え"
+        >
+          🔊 音あり
+        </button>
+        <button
+          type="button"
+          id="openRecordsBtn"
+          class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[#D99B26] text-[#1E1B18]"
+        >
+          📜 戦績
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== タイトル・モード選択画面 ==================== -->
+    <main id="screenTitle" class="flex-1 flex flex-col justify-between py-4 space-y-4">
+      <div class="wafu-panel p-5 text-center space-y-2 relative overflow-hidden">
+        <div class="inline-block text-[11px] font-bold px-3 py-0.5 rounded-full bg-[#FDECE8] text-[#B92D1B] border border-[#E8B4AA]">
+          制限時間 60秒・爽快バトル
+        </div>
+        <h1 class="font-wafu text-4xl font-extrabold tracking-widest text-[#1E1B18]">九九斬</h1>
+        <p class="text-xs text-[#574D42] leading-relaxed">
+          円形の数字でこたえを打ち込み、真ん中の<strong class="text-[#B92D1B]">「斬」</strong>で妖怪をなぎ倒せ！<br />
+          コンボがつづくほど、<strong>いちどに倒せる敵がふえる</strong>ぞ！
+        </p>
+      </div>
+
+      <!-- モード選択 -->
+      <div class="wafu-panel p-4 space-y-3">
+        <div class="text-xs font-bold text-[#6E5C47]">出題モードをえらぶ</div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            id="modeAllBtn"
+            class="py-3 px-3 rounded-xl border-2 text-left transition bg-[#FFF2EE] border-[#C83E2B] text-[#962819]"
+          >
+            <div class="font-black text-sm">🔥 ぜんぶの段</div>
+            <div class="text-[11px] opacity-85 mt-0.5">1〜9の段からランダム</div>
+          </button>
+
+          <button
+            type="button"
+            id="modeDanBtn"
+            class="py-3 px-3 rounded-xl border-2 text-left transition bg-[#FAF6EE] border-[#D8C8A8] text-[#4A4035]"
+          >
+            <div class="font-black text-sm">🎋 にがてな段修行</div>
+            <div class="text-[11px] opacity-85 mt-0.5">えらんだ段だけ集中</div>
+          </button>
+        </div>
+
+        <!-- 段選択（修行モード時） -->
+        <div id="danPickerWrap" class="hidden pt-2 border-t border-dashed border-[#DFD0B2] space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-[#574D42]">修行する段をタップ（複数OK）</span>
+            <span id="selectedDanSummary" class="text-[11px] font-bold text-[#B92D1B]">7の段</span>
+          </div>
+          <div id="danButtonsGrid" class="grid grid-cols-3 gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- スタートボタン -->
+      <button
+        type="button"
+        id="startGameBtn"
+        class="w-full py-4 rounded-2xl bg-[#C83E2B] hover:bg-[#B23221] text-white font-wafu font-extrabold text-2xl tracking-widest shadow-[0_5px_0_#7A1B0E] active:translate-y-1 active:shadow-[0_2px_0_#7A1B0E] transition cursor-pointer"
+      >
+        出陣する！
+      </button>
+    </main>
+
+    <!-- ==================== バトル画面 ==================== -->
+    <main id="screenBattle" class="hidden flex-1 flex flex-col justify-between py-2.5 space-y-2.5">
+      <!-- ステータスバー -->
+      <div class="wafu-panel px-3.5 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <div class="bg-[#1E1B18] text-[#F7F1E3] px-2.5 py-1 rounded-xl text-center min-w-[66px]">
+            <div class="text-[10px] text-[#E6C98B] leading-none">のこり</div>
+            <div id="timeText" class="text-lg font-black leading-tight">60.0</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-[#6E5C47]">討伐数</div>
+            <div id="koCountText" class="text-lg font-black text-[#1E1B18] leading-tight">0 たい</div>
+          </div>
+        </div>
+
+        <div class="text-right">
+          <div id="comboBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#F4EBD6] text-[#574D42]">
+            0 COMBO
+          </div>
+          <div id="cleavePowerText" class="text-[11px] font-bold text-[#B92D1B] mt-0.5">
+            1撃：最大1体斬り
+          </div>
+        </div>
+      </div>
+
+      <!-- 敵＆問題エリア -->
+      <div id="battleArena" class="wafu-panel p-3.5 relative overflow-hidden space-y-2.5">
+        <!-- 出現中の敵群 -->
+        <div class="flex items-center justify-between text-[11px] font-bold text-[#6E5C47]">
+          <span id="stageLabelText">ぜんぶの段</span>
+          <span id="enemyWaveCountText">前方の敵：1体</span>
+        </div>
+
+        <div id="enemyRow" class="min-h-[68px] flex items-center justify-center gap-3 py-1"></div>
+
+        <!-- 九九の問題表示 -->
+        <div class="bg-[#1E1B18] text-[#FFFDF7] rounded-2xl py-3 px-4 text-center border-2 border-[#D99B26]">
+          <div id="questionText" class="text-3xl font-black tracking-wider">7 × 8 = ?</div>
+        </div>
+
+        <!-- 現在の入力値＆けすボタン -->
+        <div class="flex items-center justify-between bg-[#FAF5EA] border-2 border-[#D5C39E] rounded-xl px-3.5 py-2">
+          <div class="text-xs font-bold text-[#6E5C47]">こたえ</div>
+          <div id="answerDisplay" class="text-2xl font-black tracking-widest text-[#1E1B18] min-w-[64px] text-center">
+            <span class="text-[#C4B597] text-base">数字を押す</span>
+          </div>
+          <button
+            type="button"
+            id="clearInputBtn"
+            class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#EAE0CA] hover:bg-[#DFD0B2] text-[#1E1B18] border border-[#B8A276] active:scale-95 transition"
+          >
+            けす (C)
+          </button>
+        </div>
+      </div>
+
+      <!-- 円形数字パッド＋中央「斬」ボタン -->
+      <div class="py-1">
+        <div id="circlePad" class="circle-pad">
+          <div class="circle-ring-guide"></div>
+          <!-- 数字ボタンはJSで円形配置 -->
+          <button type="button" id="zanBtn" class="zan-center-btn" aria-label="斬る">
+            <span class="font-wafu text-3xl font-extrabold leading-none tracking-widest">斬</span>
+            <span class="text-[10px] font-bold text-[#FFE8B3] mt-1">けってい</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="button" id="quitBattleBtn" class="text-xs font-bold text-[#7A6D5E] underline">
+          タイトルにもどる
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== リザルト画面 ==================== -->
+    <main id="screenResult" class="hidden flex-1 flex flex-col justify-between py-4 space-y-4">
+      <div class="wafu-panel p-5 text-center space-y-3">
+        <div id="newRecordBanner" class="hidden inline-block text-xs font-black px-3 py-1 rounded-full bg-[#FFF0C2] text-[#9A5B00] border border-[#E5B84B]">
+          🎉 自己ベスト更新！
+        </div>
+        <div class="text-xs font-bold text-[#6E5C47]" id="resultModeLabel">ぜんぶの段・60秒勝負</div>
+        <div id="resultRankBadge" class="font-wafu text-2xl font-extrabold text-[#B92D1B]">免許皆伝・疾風の剣士</div>
+
+        <div class="grid grid-cols-3 gap-2 pt-2">
+          <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#6E5C47]">とうばつ数</div>
+            <div id="resKoCount" class="text-xl font-black text-[#1E1B18] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#6E5C47]">正答率</div>
+            <div id="resAccuracy" class="text-xl font-black text-[#2B5B6C] mt-0.5">0%</div>
+          </div>
+          <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#6E5C47]">最大コンボ</div>
+            <div id="resMaxCombo" class="text-xl font-black text-[#B92D1B] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="text-xs text-[#574D42]">
+          正解 <span id="resCorrectNum" class="font-bold">0</span> 問 ／ 挑戦 <span id="resTotalNum" class="font-bold">0</span> 問
+        </div>
+      </div>
+
+      <!-- 間違えた問題のふりかえり -->
+      <div id="mistakeReviewBox" class="wafu-panel p-4 space-y-2">
+        <div class="text-xs font-bold text-[#6E5C47]">今回のふりかえり（まちがえた九九）</div>
+        <div id="mistakeList" class="flex flex-wrap gap-1.5 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button
+          type="button"
+          id="retryBtn"
+          class="py-3.5 rounded-2xl bg-[#C83E2B] text-white font-black text-base shadow-[0_4px_0_#7A1B0E] active:translate-y-0.5 transition"
+        >
+          もういちど斬る！
+        </button>
+        <button
+          type="button"
+          id="resultToTitleBtn"
+          class="py-3.5 rounded-2xl bg-[#FAF5EA] text-[#1E1B18] font-bold text-base border-2 border-[#B8A276] active:translate-y-0.5 transition"
+        >
+          モードをえらぶ
+        </button>
+      </div>
+    </main>
+
+    <!-- ==================== 戦績一覧画面 ==================== -->
+    <main id="screenRecords" class="hidden flex-1 flex flex-col justify-between py-4 space-y-3">
+      <div class="wafu-panel p-4 space-y-3 flex-1 overflow-y-auto max-h-[74vh]">
+        <div class="flex items-center justify-between">
+          <h2 class="font-wafu font-extrabold text-lg text-[#1E1B18]">これまでの戦績</h2>
+          <button type="button" id="resetRecordsBtn" class="text-[11px] font-bold text-[#B06A62] underline">
+            記録をリセット
+          </button>
+        </div>
+        <div id="recordsTableBody" class="space-y-2 text-xs"></div>
+      </div>
+
+      <button
+        type="button"
+        id="closeRecordsBtn"
+        class="w-full py-3.5 rounded-2xl bg-[#1E1B18] text-[#F7F1E3] font-bold text-base"
+      >
+        もどる
+      </button>
+    </main>
+  </div>
+
+  <script>
+    const DURATION_SEC = 60;
+    const STORAGE_KEY = 'kuku_zan_records_v1';
+
+    const YOKAI_POOL = [
+      { emoji: '🏮', name: 'ちょうちん小僧' },
+      { emoji: '👺', name: 'こ天狗' },
+      { emoji: '👻', name: 'ひとだま' },
+      { emoji: '☂️', name: 'からかさばけ' },
+      { emoji: '👹', name: 'あかおに' },
+      { emoji: '🐺', name: 'もののけ狼' }
+    ];
+
+    // 時計回りの並び: 1〜9 と 0
+    const CIRCLE_DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    let mode = 'all'; // 'all' | 'dan'
+    let selectedDans = new Set([7]);
+
+    let timeLeft = DURATION_SEC;
+    let timerId = null;
+    let koCount = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let correctCount = 0;
+    let attemptCount = 0;
+    let mistakes = [];
+
+    let currentQuestion = null; // { a, b, answer }
+    let currentEnemies = [];
+    let inputDigits = '';
+    let overwriteNextInput = false;
+
+    let statsStore = loadStats();
+
+    const el = {
+      screenTitle: document.getElementById('screenTitle'),
+      screenBattle: document.getElementById('screenBattle'),
+      screenResult: document.getElementById('screenResult'),
+      screenRecords: document.getElementById('screenRecords'),
+      homeLogoBtn: document.getElementById('homeLogoBtn'),
+      soundToggleBtn: document.getElementById('soundToggleBtn'),
+      openRecordsBtn: document.getElementById('openRecordsBtn'),
+      modeAllBtn: document.getElementById('modeAllBtn'),
+      modeDanBtn: document.getElementById('modeDanBtn'),
+      danPickerWrap: document.getElementById('danPickerWrap'),
+      danButtonsGrid: document.getElementById('danButtonsGrid'),
+      selectedDanSummary: document.getElementById('selectedDanSummary'),
+      startGameBtn: document.getElementById('startGameBtn'),
+      timeText: document.getElementById('timeText'),
+      koCountText: document.getElementById('koCountText'),
+      comboBadge: document.getElementById('comboBadge'),
+      cleavePowerText: document.getElementById('cleavePowerText'),
+      battleArena: document.getElementById('battleArena'),
+      stageLabelText: document.getElementById('stageLabelText'),
+      enemyWaveCountText: document.getElementById('enemyWaveCountText'),
+      enemyRow: document.getElementById('enemyRow'),
+      questionText: document.getElementById('questionText'),
+      answerDisplay: document.getElementById('answerDisplay'),
+      clearInputBtn: document.getElementById('clearInputBtn'),
+      circlePad: document.getElementById('circlePad'),
+      zanBtn: document.getElementById('zanBtn'),
+      quitBattleBtn: document.getElementById('quitBattleBtn'),
+      newRecordBanner: document.getElementById('newRecordBanner'),
+      resultModeLabel: document.getElementById('resultModeLabel'),
+      resultRankBadge: document.getElementById('resultRankBadge'),
+      resKoCount: document.getElementById('resKoCount'),
+      resAccuracy: document.getElementById('resAccuracy'),
+      resMaxCombo: document.getElementById('resMaxCombo'),
+      resCorrectNum: document.getElementById('resCorrectNum'),
+      resTotalNum: document.getElementById('resTotalNum'),
+      mistakeReviewBox: document.getElementById('mistakeReviewBox'),
+      mistakeList: document.getElementById('mistakeList'),
+      retryBtn: document.getElementById('retryBtn'),
+      resultToTitleBtn: document.getElementById('resultToTitleBtn'),
+      recordsTableBody: document.getElementById('recordsTableBody'),
+      resetRecordsBtn: document.getElementById('resetRecordsBtn'),
+      closeRecordsBtn: document.getElementById('closeRecordsBtn')
+    };
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStats() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(statsStore));
+      } catch (e) {
+        // ignore storage quota errors
+      }
+    }
+
+    function getCurrentModeKey() {
+      if (mode === 'all') return 'ALL';
+      const sorted = Array.from(selectedDans).sort((a, b) => a - b);
+      return 'DAN_' + sorted.join('-');
+    }
+
+    function getModeDisplayName(key) {
+      if (key === 'ALL') return 'ぜんぶの段（1〜9の段）';
+      if (key.startsWith('DAN_')) {
+        const dans = key.replace('DAN_', '').split('-');
+        return dans.map((d) => `${d}の段`).join('・');
+      }
+      return key;
+    }
+
+    /* Web Audio API による和風効果音 */
+    function playSlashSound(comboNum) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        // ノイズ（刀の風切り・斬撃音）
+        const bufferSize = audioCtx.sampleRate * 0.14;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        }
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = noiseBuffer;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1400 + Math.min(comboNum * 90, 1400), now);
+        filter.Q.value = 1.6;
+
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.32, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+        noise.start(now);
+
+        // 金属音・和音アクセント
+        const osc = audioCtx.createOscillator();
+        const oscGain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const baseFreq = 520 + Math.min(comboNum * 28, 420);
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.11);
+        oscGain.gain.setValueAtTime(0.14, now);
+        oscGain.gain.exponentialRampToValueAtTime(0.005, now + 0.12);
+        osc.connect(oscGain);
+        oscGain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      } catch (e) {
+        // ignore audio errors
+      }
+    }
+
+    function playKeySound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(740, now);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.004, now + 0.045);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    function playMissSound() {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(175, now);
+        osc.frequency.linearRampToValueAtTime(125, now + 0.16);
+        gain.gain.setValueAtTime(0.1, now);
+        gain.gain.exponentialRampToValueAtTime(0.005, now + 0.17);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.18);
+      } catch (e) {
+        // ignore
+      }
+    }
+
+    /* 画面遷移 */
+    function showScreen(targetScreen) {
+      [el.screenTitle, el.screenBattle, el.screenResult, el.screenRecords].forEach((sc) => {
+        sc.classList.add('hidden');
+      });
+      targetScreen.classList.remove('hidden');
+    }
+
+    /* 円形数字ボタン配置 */
+    function buildCircleNumberKeys() {
+      const centerX = 148;
+      const centerY = 148;
+      const radius = 114;
+
+      CIRCLE_DIGITS.forEach((digit, idx) => {
+        const angleDeg = -90 + idx * (360 / CIRCLE_DIGITS.length);
+        const rad = (angleDeg * Math.PI) / 180;
+        const x = Math.round(centerX + radius * Math.cos(rad));
+        const y = Math.round(centerY + radius * Math.sin(rad));
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'num-key';
+        btn.style.left = `${x}px`;
+        btn.style.top = `${y}px`;
+        btn.textContent = digit;
+        btn.addEventListener('click', () => handleDigitPress(digit));
+        el.circlePad.appendChild(btn);
+      });
+    }
+
+    /* 段選択ボタンの生成 */
+    function buildDanButtons() {
+      el.danButtonsGrid.innerHTML = '';
+      for (let d = 1; d <= 9; d++) {
+        const active = selectedDans.has(d);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `py-2 rounded-xl text-xs font-black border-2 transition ${
+          active
+            ? 'bg-[#3E6B48] text-white border-[#27462E]'
+            : 'bg-white text-[#4A4035] border-[#DFD0B2]'
+        }`;
+        btn.textContent = `${d}の段`;
+        btn.addEventListener('click', () => {
+          if (selectedDans.has(d)) {
+            if (selectedDans.size > 1) selectedDans.delete(d);
+          } else {
+            selectedDans.add(d);
+          }
+          buildDanButtons();
+          updateSelectedDanSummary();
+        });
+        el.danButtonsGrid.appendChild(btn);
+      }
+      updateSelectedDanSummary();
+    }
+
+    function updateSelectedDanSummary() {
+      const sorted = Array.from(selectedDans).sort((a, b) => a - b);
+      el.selectedDanSummary.textContent = sorted.map((d) => `${d}の段`).join('・');
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      if (mode === 'all') {
+        el.modeAllBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FFF2EE] border-[#C83E2B] text-[#962819]';
+        el.modeDanBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FAF6EE] border-[#D8C8A8] text-[#4A4035]';
+        el.danPickerWrap.classList.add('hidden');
+      } else {
+        el.modeDanBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FFF2EE] border-[#C83E2B] text-[#962819]';
+        el.modeAllBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FAF6EE] border-[#D8C8A8] text-[#4A4035]';
+        el.danPickerWrap.classList.remove('hidden');
+      }
+    }
+
+    function getCleaveCapacity(currentCombo) {
+      if (currentCombo >= 10) return 3;
+      if (currentCombo >= 5) return 2;
+      return 1;
+    }
+
+    function updateComboHUD() {
+      el.comboBadge.textContent = `${combo} COMBO`;
+      if (combo >= 10) {
+        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#C83E2B] text-white';
+      } else if (combo >= 5) {
+        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#D99B26] text-[#1E1B18]';
+      } else {
+        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#F4EBD6] text-[#574D42]';
+      }
+
+      const cap = getCleaveCapacity(combo);
+      el.cleavePowerText.textContent = cap === 3 ? '一閃：最大3体斬り！' : cap === 2 ? '連撃：最大2体斬り！' : '1撃：最大1体斬り';
+    }
+
+    function generateQuestion() {
+      let a = 1;
+      if (mode === 'all') {
+        a = Math.floor(Math.random() * 9) + 1;
+      } else {
+        const pool = Array.from(selectedDans);
+        a = pool[Math.floor(Math.random() * pool.length)];
+      }
+      const b = Math.floor(Math.random() * 9) + 1;
+      currentQuestion = { a, b, answer: a * b };
+      el.questionText.textContent = `${a} × ${b} = ?`;
+      inputDigits = '';
+      overwriteNextInput = false;
+      renderAnswerDisplay();
+    }
+
+    function renderAnswerDisplay() {
+      if (!inputDigits) {
+        el.answerDisplay.innerHTML = '<span class="text-[#C4B597] text-base">数字を押す</span>';
+      } else {
+        el.answerDisplay.textContent = inputDigits;
+      }
+    }
+
+    function spawnEnemiesForNextWave() {
+      const cap = getCleaveCapacity(combo);
+      const count = Math.min(cap, Math.floor(Math.random() * cap) + 1);
+      currentEnemies = [];
+      for (let i = 0; i < count; i++) {
+        const y = YOKAI_POOL[Math.floor(Math.random() * YOKAI_POOL.length)];
+        currentEnemies.push(y);
+      }
+      renderEnemies();
+    }
+
+    function renderEnemies() {
+      el.enemyRow.innerHTML = '';
+      currentEnemies.forEach((y) => {
+        const box = document.createElement('div');
+        box.className = 'flex flex-col items-center bg-[#FAF5EA] border-2 border-[#DFD0B2] rounded-2xl px-3 py-2';
+        box.innerHTML = `
+          <span class="text-3xl leading-none" aria-hidden="true">${y.emoji}</span>
+          <span class="text-[10px] font-bold text-[#574D42] mt-1">${y.name}</span>
+        `;
+        el.enemyRow.appendChild(box);
+      });
+      el.enemyWaveCountText.textContent = `前方の敵：${currentEnemies.length}体`;
+    }
+
+    function spawnPopup(text, colorClass) {
+      const pop = document.createElement('div');
+      pop.className = `float-popup text-base ${colorClass}`;
+      pop.textContent = text;
+      el.battleArena.appendChild(pop);
+      setTimeout(() => pop.remove(), 680);
+    }
+
+    function spawnSlashEffect() {
+      const beam = document.createElement('div');
+      beam.className = 'slash-beam';
+      el.battleArena.appendChild(beam);
+      setTimeout(() => beam.remove(), 360);
+
+      el.battleArena.classList.remove('arena-shake');
+      void el.battleArena.offsetWidth;
+      el.battleArena.classList.add('arena-shake');
+    }
+
+    function handleDigitPress(digit) {
+      playKeySound();
+      if (overwriteNextInput) {
+        inputDigits = digit;
+        overwriteNextInput = false;
+      } else if (inputDigits.length >= 2) {
+        // 2桁入力済みのときは新しい数字で上書きしやすくする
+        inputDigits = digit;
+      } else {
+        inputDigits += digit;
+      }
+      renderAnswerDisplay();
+    }
+
+    function handleClearPress() {
+      playKeySound();
+      inputDigits = '';
+      overwriteNextInput = false;
+      renderAnswerDisplay();
+    }
+
+    function handleZanPress() {
+      if (!currentQuestion || !inputDigits) return;
+      const numVal = Number(inputDigits);
+      attemptCount += 1;
+
+      if (numVal === currentQuestion.answer) {
+        correctCount += 1;
+        combo += 1;
+        if (combo > maxCombo) maxCombo = combo;
+
+        const defeated = currentEnemies.length;
+        koCount += defeated;
+        el.koCountText.textContent = `${koCount} たい`;
+
+        playSlashSound(combo);
+        spawnSlashEffect();
+        spawnPopup(defeated > 1 ? `${defeated}体まとめて斬撃！` : '見事！撃破！', 'text-[#B92D1B]');
+
+        updateComboHUD();
+        generateQuestion();
+        spawnEnemiesForNextWave();
+      } else {
+        combo = 0;
+        playMissSound();
+        el.battleArena.classList.remove('miss-shake');
+        void el.battleArena.offsetWidth;
+        el.battleArena.classList.add('miss-shake');
+        spawnPopup(`こたえは ${currentQuestion.answer}！`, 'text-[#2B5B6C]');
+
+        mistakes.push({
+          q: `${currentQuestion.a} × ${currentQuestion.b}`,
+          ans: currentQuestion.answer,
+          yours: numVal
+        });
+
+        updateComboHUD();
+        inputDigits = '';
+        overwriteNextInput = false;
+        renderAnswerDisplay();
+      }
+    }
+
+    function startBattle() {
+      clearInterval(timerId);
+      timeLeft = DURATION_SEC;
+      koCount = 0;
+      combo = 0;
+      maxCombo = 0;
+      correctCount = 0;
+      attemptCount = 0;
+      mistakes = [];
+
+      el.timeText.textContent = timeLeft.toFixed(1);
+      el.koCountText.textContent = '0 たい';
+      el.stageLabelText.textContent = getModeDisplayName(getCurrentModeKey());
+      updateComboHUD();
+
+      showScreen(el.screenBattle);
+      generateQuestion();
+      spawnEnemiesForNextWave();
+
+      const startTime = performance.now();
+      timerId = setInterval(() => {
+        const elapsed = (performance.now() - startTime) / 1000;
+        timeLeft = Math.max(0, DURATION_SEC - elapsed);
+        el.timeText.textContent = timeLeft.toFixed(1);
+        if (timeLeft <= 0) {
+          clearInterval(timerId);
+          finishBattle();
+        }
+      }, 100);
+    }
+
+    function getTitleRank(ko, accuracy) {
+      if (ko >= 45 && accuracy >= 90) return '神域・九九の剣聖';
+      if (ko >= 30 && accuracy >= 80) return '免許皆伝・疾風の剣士';
+      if (ko >= 18) return '一人前・真剣師範';
+      return '修行中・見習い剣士';
+    }
+
+    function finishBattle() {
+      const modeKey = getCurrentModeKey();
+      const accuracy = attemptCount > 0 ? Math.round((correctCount / attemptCount) * 100) : 0;
+
+      const prev = statsStore[modeKey] || { bestKo: 0, bestAccuracy: 0, bestCombo: 0, plays: 0 };
+      const isNewBest = koCount > prev.bestKo;
+
+      statsStore[modeKey] = {
+        bestKo: Math.max(prev.bestKo, koCount),
+        bestAccuracy: Math.max(prev.bestAccuracy, accuracy),
+        bestCombo: Math.max(prev.bestCombo, maxCombo),
+        plays: prev.plays + 1
+      };
+      saveStats();
+
+      el.newRecordBanner.classList.toggle('hidden', !isNewBest);
+      el.resultModeLabel.textContent = `${getModeDisplayName(modeKey)}・60秒勝負`;
+      el.resultRankBadge.textContent = getTitleRank(koCount, accuracy);
+      el.resKoCount.textContent = String(koCount);
+      el.resAccuracy.textContent = `${accuracy}%`;
+      el.resMaxCombo.textContent = String(maxCombo);
+      el.resCorrectNum.textContent = String(correctCount);
+      el.resTotalNum.textContent = String(attemptCount);
+
+      if (mistakes.length === 0) {
+        el.mistakeList.innerHTML = '<span class="text-[#3E6B48] font-bold">まちがいなし！すばらしい集中力です！</span>';
+      } else {
+        el.mistakeList.innerHTML = mistakes
+          .map(
+            (m) =>
+              `<span class="px-2.5 py-1 rounded-lg bg-[#FFF2EE] border border-[#E8B4AA] text-[#962819] font-bold">${m.q} = ${m.ans}（入力:${m.yours}）</span>`
+          )
+          .join('');
+      }
+
+      showScreen(el.screenResult);
+    }
+
+    function renderRecordsScreen() {
+      const keys = Object.keys(statsStore);
+      if (keys.length === 0) {
+        el.recordsTableBody.innerHTML = '<div class="text-center text-[#7A6D5E] py-8">まだ戦績がありません。出陣して記録を残そう！</div>';
+        return;
+      }
+
+      el.recordsTableBody.innerHTML = keys
+        .map((k) => {
+          const s = statsStore[k];
+          return `
+            <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-3 space-y-1">
+              <div class="font-black text-[#1E1B18] flex items-center justify-between">
+                <span>${getModeDisplayName(k)}</span>
+                <span class="text-[11px] text-[#6E5C47]">${s.plays}回挑戦</span>
+              </div>
+              <div class="flex items-center justify-between text-[#574D42]">
+                <span>最高討伐：<strong class="text-[#B92D1B]">${s.bestKo}体</strong></span>
+                <span>最高正答率：<strong>${s.bestAccuracy}%</strong></span>
+                <span>最大コンボ：<strong>${s.bestCombo}</strong></span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    /* イベント登録 */
+    el.soundToggleBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      el.soundToggleBtn.textContent = soundEnabled ? '🔊 音あり' : '🔇 消音';
+    });
+
+    el.homeLogoBtn.addEventListener('click', () => {
+      clearInterval(timerId);
+      showScreen(el.screenTitle);
+    });
+
+    el.openRecordsBtn.addEventListener('click', () => {
+      clearInterval(timerId);
+      renderRecordsScreen();
+      showScreen(el.screenRecords);
+    });
+
+    el.closeRecordsBtn.addEventListener('click', () => showScreen(el.screenTitle));
+
+    el.resetRecordsBtn.addEventListener('click', () => {
+      if (!confirm('これまでの戦績をすべて消しますか？')) return;
+      statsStore = {};
+      saveStats();
+      renderRecordsScreen();
+    });
+
+    el.modeAllBtn.addEventListener('click', () => setMode('all'));
+    el.modeDanBtn.addEventListener('click', () => setMode('dan'));
+    el.startGameBtn.addEventListener('click', startBattle);
+    el.clearInputBtn.addEventListener('click', handleClearPress);
+    el.zanBtn.addEventListener('click', handleZanPress);
+
+    el.quitBattleBtn.addEventListener('click', () => {
+      clearInterval(timerId);
+      showScreen(el.screenTitle);
+    });
+
+    el.retryBtn.addEventListener('click', startBattle);
+    el.resultToTitleBtn.addEventListener('click', () => showScreen(el.screenTitle));
+
+    buildCircleNumberKeys();
+    buildDanButtons();
+  </script>
+</body>
+</html>
