@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>九九斬（くくざん）</title>
+  <title>九九斬（くくざん）― 紅蓮討伐</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
-      --washi: #F7F1E3;
-      --washi-dark: #EAE0CA;
-      --sumi: #1E1B18;
-      --sumi-soft: #3D3630;
-      --shu: #C83E2B;
-      --shu-dark: #962819;
-      --kin: #D99B26;
-      --ai: #2B5B6C;
-      --take: #3E6B48;
+      --abyss: #0B0D14;
+      --indigo-dark: #121829;
+      --panel-bg: rgba(17, 22, 37, 0.94);
+      --crimson: #E62E2D;
+      --crimson-deep: #8A1111;
+      --gold: #F2B738;
+      --bone: #F4EFE6;
+      --line: #333E5C;
     }
 
     * {
@@ -29,13 +28,12 @@
 
     body {
       font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--washi);
+      background-color: var(--abyss);
       background-image:
-        radial-gradient(rgba(200, 62, 43, 0.05) 1px, transparent 1px),
-        radial-gradient(rgba(30, 27, 24, 0.05) 1px, transparent 1px);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
-      color: var(--sumi);
+        radial-gradient(circle at 50% 0%, rgba(230, 46, 45, 0.16), transparent 55%),
+        radial-gradient(rgba(242, 183, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 22px 22px;
+      color: var(--bone);
       margin: 0;
       min-height: 100vh;
     }
@@ -52,34 +50,34 @@
       flex-direction: column;
     }
 
-    .wafu-panel {
-      background: rgba(255, 252, 245, 0.96);
-      border: 2px solid #CBB994;
+    .dark-panel {
+      background: var(--panel-bg);
+      border: 2px solid var(--line);
       border-radius: 20px;
-      box-shadow: 0 4px 0 rgba(30, 27, 24, 0.12);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    /* 円形数字パッド（296px × 296px 基準） */
+    /* 円形数字パッド（刀の鍔・陣イメージ） */
     .circle-pad {
       position: relative;
-      width: 296px;
-      height: 296px;
+      width: 300px;
+      height: 300px;
       margin: 0 auto;
       border-radius: 9999px;
       background:
-        radial-gradient(circle at center, rgba(200, 62, 43, 0.07) 0%, rgba(200, 62, 43, 0.07) 44%, transparent 44.5%),
-        radial-gradient(circle at center, #FFFDF8 0%, #F4EBD6 74%, #E3D3B0 100%);
-      border: 3px solid #B8A276;
+        radial-gradient(circle at center, rgba(230, 46, 45, 0.22) 0%, rgba(230, 46, 45, 0.05) 45%, transparent 46%),
+        radial-gradient(circle at center, #1C2338 0%, #101524 75%, #090C14 100%);
+      border: 3px solid #8A6B2E;
       box-shadow:
-        inset 0 0 18px rgba(139, 107, 74, 0.18),
-        0 6px 0 rgba(30, 27, 24, 0.16);
+        0 0 24px rgba(0, 0, 0, 0.8),
+        inset 0 0 22px rgba(242, 183, 56, 0.16);
     }
 
     .circle-ring-guide {
       position: absolute;
       inset: 14px;
       border-radius: 9999px;
-      border: 1.5px dashed rgba(139, 107, 74, 0.35);
+      border: 1.5px dashed rgba(242, 183, 56, 0.35);
       pointer-events: none;
     }
 
@@ -90,92 +88,173 @@
       margin-left: -25px;
       margin-top: -25px;
       border-radius: 9999px;
-      background: #FFFDF9;
-      border: 2px solid #8C744A;
-      box-shadow: 0 3px 0 #6E5834;
-      color: var(--sumi);
+      background: linear-gradient(160deg, #252E49, #141A2C);
+      border: 2px solid #C79A3B;
+      box-shadow: 0 3px 0 #090C14, 0 0 10px rgba(242, 183, 56, 0.14);
+      color: #FFF7E0;
       font-size: 20px;
       font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease, background-color 0.1s ease;
+      transition: transform 0.07s ease, background-color 0.08s ease, box-shadow 0.08s ease;
     }
 
     .num-key:active {
-      transform: translateY(2px) scale(0.95);
-      box-shadow: 0 1px 0 #6E5834;
-      background: #FFF0D4;
+      transform: translateY(2px) scale(0.93);
+      background: #3A2229;
+      border-color: #FF594D;
+      box-shadow: 0 1px 0 #090C14, 0 0 14px rgba(255, 89, 77, 0.55);
     }
 
     .zan-center-btn {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 102px;
-      height: 102px;
-      margin-left: -51px;
-      margin-top: -51px;
+      width: 104px;
+      height: 104px;
+      margin-left: -52px;
+      margin-top: -52px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 35% 30%, #E4533E, #B92D1B 75%, #8A1E10);
-      border: 4px solid #F7E3B5;
+      background: radial-gradient(circle at 35% 28%, #FF4D42, #B81818 72%, #680909);
+      border: 4px solid #F2B738;
       box-shadow:
-        0 5px 0 #6E150A,
-        0 8px 18px rgba(185, 45, 27, 0.35);
+        0 5px 0 #450505,
+        0 0 24px rgba(230, 46, 45, 0.55);
       color: #FFFDF7;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.08s ease, filter 0.1s ease;
+      transition: transform 0.07s ease, filter 0.08s ease;
     }
 
     .zan-center-btn:active {
-      transform: translateY(3px) scale(0.96);
-      box-shadow: 0 2px 0 #6E150A;
-      filter: brightness(1.06);
+      transform: translateY(3px) scale(0.95);
+      box-shadow: 0 2px 0 #450505, 0 0 32px rgba(255, 190, 60, 0.8);
+      filter: brightness(1.12);
     }
 
-    /* 斬撃＆揺れアニメーション */
-    @keyframes slashSweep {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -50%) rotate(-32deg) scaleX(0.2);
-      }
-      25% {
-        opacity: 1;
-        transform: translate(-50%, -50%) rotate(-32deg) scaleX(1.15);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(-50%, -50%) rotate(-32deg) scaleX(1.35);
-      }
+    /* バトルステージ背景 */
+    .stage-backdrop {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #3C496E;
+      background:
+        radial-gradient(circle at 76% 24%, rgba(247, 214, 134, 0.25), transparent 28%),
+        linear-gradient(180deg, #0D1326 0%, #19223D 58%, #28151D 100%);
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px 12px;
     }
 
-    .slash-beam {
+    .stage-moon {
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      width: 54px;
+      height: 54px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #FFF8DC, #E8C068);
+      box-shadow: 0 0 24px rgba(242, 183, 56, 0.45);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .stage-torii-sil {
+      position: absolute;
+      left: 12px;
+      bottom: 34px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    /* やり過ぎ斬撃エフェクト */
+    @keyframes slashMain {
+      0% { opacity: 0; transform: translate(-50%, -50%) rotate(-30deg) scaleX(0.15); }
+      20% { opacity: 1; transform: translate(-50%, -50%) rotate(-30deg) scaleX(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) rotate(-30deg) scaleX(1.55); }
+    }
+
+    @keyframes slashCross {
+      0% { opacity: 0; transform: translate(-50%, -50%) rotate(32deg) scaleX(0.15); }
+      25% { opacity: 1; transform: translate(-50%, -50%) rotate(32deg) scaleX(1.25); }
+      100% { opacity: 0; transform: translate(-50%, -50%) rotate(32deg) scaleX(1.5); }
+    }
+
+    @keyframes slashHorizontal {
+      0% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scaleX(0.2); }
+      25% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scaleX(1.3); }
+      100% { opacity: 0; transform: translate(-50%, -50%) rotate(0deg) scaleX(1.6); }
+    }
+
+    .slash-line-1 {
       position: absolute;
       left: 50%;
-      top: 50%;
-      width: 220px;
+      top: 46%;
+      width: 280px;
+      height: 10px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, #FFFFFF 22%, #FFD447 55%, #FF3B24 85%, transparent);
+      box-shadow: 0 0 18px #FF9E2C, 0 0 38px #FF2A1A;
+      pointer-events: none;
+      animation: slashMain 0.36s cubic-bezier(0.14, 1, 0.3, 1) forwards;
+    }
+
+    .slash-line-2 {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 270px;
       height: 8px;
       border-radius: 9999px;
-      background: linear-gradient(90deg, transparent, #FFFDF5 25%, #FFD166 55%, #FF4D36 85%, transparent);
-      box-shadow: 0 0 16px #FF8C42, 0 0 30px #FF3B24;
+      background: linear-gradient(90deg, transparent, #FFF6D6 30%, #FF5E3A 70%, transparent);
+      box-shadow: 0 0 24px #FF4D2E;
       pointer-events: none;
-      animation: slashSweep 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: slashCross 0.38s cubic-bezier(0.14, 1, 0.3, 1) forwards;
     }
 
-    @keyframes arenaShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px) rotate(-0.6deg); }
-      45% { transform: translateX(6px) rotate(0.6deg); }
-      70% { transform: translateX(-3px); }
+    .slash-line-3 {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 310px;
+      height: 7px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, transparent, #7CF6FF 30%, #FFFFFF 55%, #FF3B24 85%, transparent);
+      box-shadow: 0 0 28px #7CF6FF, 0 0 42px #FF2A1A;
+      pointer-events: none;
+      animation: slashHorizontal 0.42s cubic-bezier(0.14, 1, 0.3, 1) forwards;
     }
 
-    .arena-shake {
-      animation: arenaShake 0.24s ease-out;
+    @keyframes screenFlashAnim {
+      0% { opacity: 0.72; }
+      100% { opacity: 0; }
+    }
+
+    .screen-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      animation: screenFlashAnim 0.28s ease-out forwards;
+    }
+
+    @keyframes heavyShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-9px, -4px) rotate(-1.1deg); }
+      35% { transform: translate(9px, 4px) rotate(1.1deg); }
+      55% { transform: translate(-7px, 3px) rotate(-0.7deg); }
+      75% { transform: translate(6px, -2px) rotate(0.6deg); }
+    }
+
+    .heavy-shake {
+      animation: heavyShake 0.32s ease-out;
     }
 
     @keyframes missShake {
@@ -185,34 +264,52 @@
     }
 
     .miss-shake {
-      animation: missShake 0.25s ease-out;
+      animation: missShake 0.24s ease-out;
     }
 
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
-      100% { opacity: 0; transform: translate(-50%, -36px) scale(1.12); }
+    @keyframes sparkFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(0.2); }
     }
 
-    .float-popup {
+    .spark-dot {
       position: absolute;
       left: 50%;
-      top: 28%;
+      top: 46%;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: sparkFly 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes popupBurst {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      25% { opacity: 1; transform: translate(-50%, -8px) scale(1.18); }
+      100% { opacity: 0; transform: translate(-50%, -42px) scale(1.05); }
+    }
+
+    .popup-burst {
+      position: absolute;
+      left: 50%;
+      top: 24%;
       pointer-events: none;
       white-space: nowrap;
       font-weight: 900;
-      animation: floatUp 0.65s ease-out forwards;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+      animation: popupBurst 0.7s ease-out forwards;
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap px-3.5 py-3">
+  <div id="appRoot" class="app-wrap px-3.5 py-3">
     <!-- ヘッダー -->
-    <header class="flex items-center justify-between bg-[#1E1B18] text-[#F7F1E3] px-4 py-2.5 rounded-2xl border-2 border-[#C83E2B] shadow-[0_3px_0_rgba(0,0,0,0.2)]">
+    <header class="flex items-center justify-between bg-[#121829] text-[#F4EFE6] px-4 py-2.5 rounded-2xl border-2 border-[#E62E2D] shadow-[0_4px_0_rgba(0,0,0,0.6)]">
       <button type="button" id="homeLogoBtn" class="flex items-center gap-2 text-left">
         <span class="text-xl leading-none" aria-hidden="true">⚔️</span>
         <div>
-          <div class="font-wafu font-extrabold text-base tracking-wider leading-none">九九斬</div>
-          <div class="text-[10px] text-[#E6C98B] mt-0.5">くくざん・和風討伐</div>
+          <div class="font-wafu font-extrabold text-base tracking-widest leading-none text-[#FFF6DE]">九九斬</div>
+          <div class="text-[10px] text-[#F2B738] mt-0.5 tracking-wider">紅蓮の九九討伐</div>
         </div>
       </button>
 
@@ -220,15 +317,14 @@
         <button
           type="button"
           id="soundToggleBtn"
-          class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[#342E29] text-[#F7F1E3] border border-[#5A4F46]"
-          aria-label="音の切り替え"
+          class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[#1E2742] text-[#F4EFE6] border border-[#455480]"
         >
-          🔊 音あり
+          🔊 音・BGM
         </button>
         <button
           type="button"
           id="openRecordsBtn"
-          class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[#D99B26] text-[#1E1B18]"
+          class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[#F2B738] text-[#0B0D14]"
         >
           📜 戦績
         </button>
@@ -237,122 +333,140 @@
 
     <!-- ==================== タイトル・モード選択画面 ==================== -->
     <main id="screenTitle" class="flex-1 flex flex-col justify-between py-4 space-y-4">
-      <div class="wafu-panel p-5 text-center space-y-2 relative overflow-hidden">
-        <div class="inline-block text-[11px] font-bold px-3 py-0.5 rounded-full bg-[#FDECE8] text-[#B92D1B] border border-[#E8B4AA]">
-          制限時間 60秒・爽快バトル
+      <div class="dark-panel p-5 text-center space-y-2.5 relative overflow-hidden">
+        <div class="inline-block text-[11px] font-black px-3 py-0.5 rounded-full bg-[#2B1218] text-[#FF6B61] border border-[#8A2222]">
+          60秒・超爽快コンボ討伐
         </div>
-        <h1 class="font-wafu text-4xl font-extrabold tracking-widest text-[#1E1B18]">九九斬</h1>
-        <p class="text-xs text-[#574D42] leading-relaxed">
-          円形の数字でこたえを打ち込み、真ん中の<strong class="text-[#B92D1B]">「斬」</strong>で妖怪をなぎ倒せ！<br />
-          コンボがつづくほど、<strong>いちどに倒せる敵がふえる</strong>ぞ！
+        <h1 class="font-wafu text-4xl font-extrabold tracking-widest text-[#FFF7E0] drop-shadow-[0_0_14px_rgba(230,46,45,0.5)]">
+          九九斬
+        </h1>
+        <p class="text-xs text-[#C7D0E8] leading-relaxed">
+          円形の数字でこたえを打ち込み、中心の<strong class="text-[#FF6B61]">「斬」</strong>で妖怪を粉砕せよ！<br />
+          コンボが上がるほど<strong class="text-[#F2B738]">斬撃・音・同時撃破数</strong>がやり過ぎ級に跳ね上がる！
         </p>
       </div>
 
       <!-- モード選択 -->
-      <div class="wafu-panel p-4 space-y-3">
-        <div class="text-xs font-bold text-[#6E5C47]">出題モードをえらぶ</div>
+      <div class="dark-panel p-4 space-y-3">
+        <div class="text-xs font-bold text-[#F2B738]">出陣モードをえらぶ</div>
 
         <div class="grid grid-cols-2 gap-2">
           <button
             type="button"
             id="modeAllBtn"
-            class="py-3 px-3 rounded-xl border-2 text-left transition bg-[#FFF2EE] border-[#C83E2B] text-[#962819]"
+            class="py-3 px-3 rounded-xl border-2 text-left transition bg-[#2B1218] border-[#E62E2D] text-[#FFF3F0]"
           >
             <div class="font-black text-sm">🔥 ぜんぶの段</div>
-            <div class="text-[11px] opacity-85 mt-0.5">1〜9の段からランダム</div>
+            <div class="text-[11px] text-[#E6A8A2] mt-0.5">1〜9の段からランダム</div>
           </button>
 
           <button
             type="button"
             id="modeDanBtn"
-            class="py-3 px-3 rounded-xl border-2 text-left transition bg-[#FAF6EE] border-[#D8C8A8] text-[#4A4035]"
+            class="py-3 px-3 rounded-xl border-2 text-left transition bg-[#171E33] border-[#333E5C] text-[#BAC4DF]"
           >
             <div class="font-black text-sm">🎋 にがてな段修行</div>
-            <div class="text-[11px] opacity-85 mt-0.5">えらんだ段だけ集中</div>
+            <div class="text-[11px] text-[#8E9BBD] mt-0.5">えらんだ段だけ集中</div>
           </button>
         </div>
 
-        <!-- 段選択（修行モード時） -->
-        <div id="danPickerWrap" class="hidden pt-2 border-t border-dashed border-[#DFD0B2] space-y-2">
+        <div id="danPickerWrap" class="hidden pt-2 border-t border-dashed border-[#333E5C] space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-[#574D42]">修行する段をタップ（複数OK）</span>
-            <span id="selectedDanSummary" class="text-[11px] font-bold text-[#B92D1B]">7の段</span>
+            <span class="text-[11px] font-bold text-[#BAC4DF]">修行する段をタップ（複数OK）</span>
+            <span id="selectedDanSummary" class="text-[11px] font-bold text-[#F2B738]">7の段</span>
           </div>
           <div id="danButtonsGrid" class="grid grid-cols-3 gap-1.5"></div>
         </div>
       </div>
 
-      <!-- スタートボタン -->
       <button
         type="button"
         id="startGameBtn"
-        class="w-full py-4 rounded-2xl bg-[#C83E2B] hover:bg-[#B23221] text-white font-wafu font-extrabold text-2xl tracking-widest shadow-[0_5px_0_#7A1B0E] active:translate-y-1 active:shadow-[0_2px_0_#7A1B0E] transition cursor-pointer"
+        class="w-full py-4 rounded-2xl bg-gradient-to-b from-[#FF3D38] to-[#B81616] text-white font-wafu font-extrabold text-2xl tracking-widest border-2 border-[#F2B738] shadow-[0_5px_0_#590707,0_0_24px_rgba(230,46,45,0.45)] active:translate-y-1 transition cursor-pointer"
       >
         出陣する！
       </button>
     </main>
 
     <!-- ==================== バトル画面 ==================== -->
-    <main id="screenBattle" class="hidden flex-1 flex flex-col justify-between py-2.5 space-y-2.5">
+    <main id="screenBattle" class="hidden flex-1 flex flex-col justify-between py-2 space-y-2">
       <!-- ステータスバー -->
-      <div class="wafu-panel px-3.5 py-2 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <div class="bg-[#1E1B18] text-[#F7F1E3] px-2.5 py-1 rounded-xl text-center min-w-[66px]">
-            <div class="text-[10px] text-[#E6C98B] leading-none">のこり</div>
+      <div class="dark-panel px-3.5 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="bg-[#090C14] text-[#FFF7E0] px-2.5 py-1 rounded-xl text-center border border-[#495782] min-w-[66px]">
+            <div class="text-[10px] text-[#F2B738] leading-none">のこり</div>
             <div id="timeText" class="text-lg font-black leading-tight">60.0</div>
           </div>
           <div>
-            <div class="text-[11px] font-bold text-[#6E5C47]">討伐数</div>
-            <div id="koCountText" class="text-lg font-black text-[#1E1B18] leading-tight">0 たい</div>
+            <div class="text-[11px] font-bold text-[#9BA7C7]">討伐数</div>
+            <div id="koCountText" class="text-lg font-black text-[#FFF7E0] leading-tight">0 たい</div>
           </div>
         </div>
 
         <div class="text-right">
-          <div id="comboBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#F4EBD6] text-[#574D42]">
+          <div id="comboBadge" class="inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#1D253D] text-[#B7C2E0] border border-[#3E4B73]">
             0 COMBO
           </div>
-          <div id="cleavePowerText" class="text-[11px] font-bold text-[#B92D1B] mt-0.5">
-            1撃：最大1体斬り
+          <div id="cleavePowerText" class="text-[11px] font-black text-[#FF6B61] mt-0.5">
+            単発：最大1体斬り
           </div>
         </div>
       </div>
 
-      <!-- 敵＆問題エリア -->
-      <div id="battleArena" class="wafu-panel p-3.5 relative overflow-hidden space-y-2.5">
-        <!-- 出現中の敵群 -->
-        <div class="flex items-center justify-between text-[11px] font-bold text-[#6E5C47]">
-          <span id="stageLabelText">ぜんぶの段</span>
-          <span id="enemyWaveCountText">前方の敵：1体</span>
-        </div>
+      <!-- 敵ステージ＆足元かぶせ九九問題エリア -->
+      <div id="battleArena" class="dark-panel p-2.5 relative overflow-hidden">
+        <div class="stage-backdrop">
+          <div class="stage-moon"></div>
+          <!-- 鳥居シルエット -->
+          <svg class="stage-torii-sil" width="84" height="72" viewBox="0 0 84 72" fill="#E62E2D">
+            <path d="M4 10 Q42 18 80 10 L76 18 Q42 24 8 18 Z" />
+            <rect x="12" y="24" width="60" height="5" />
+            <rect x="22" y="16" width="7" height="56" />
+            <rect x="55" y="16" width="7" height="56" />
+          </svg>
 
-        <div id="enemyRow" class="min-h-[68px] flex items-center justify-center gap-3 py-1"></div>
-
-        <!-- 九九の問題表示 -->
-        <div class="bg-[#1E1B18] text-[#FFFDF7] rounded-2xl py-3 px-4 text-center border-2 border-[#D99B26]">
-          <div id="questionText" class="text-3xl font-black tracking-wider">7 × 8 = ?</div>
-        </div>
-
-        <!-- 現在の入力値＆けすボタン -->
-        <div class="flex items-center justify-between bg-[#FAF5EA] border-2 border-[#D5C39E] rounded-xl px-3.5 py-2">
-          <div class="text-xs font-bold text-[#6E5C47]">こたえ</div>
-          <div id="answerDisplay" class="text-2xl font-black tracking-widest text-[#1E1B18] min-w-[64px] text-center">
-            <span class="text-[#C4B597] text-base">数字を押す</span>
+          <!-- 上部情報 -->
+          <div class="relative z-10 flex items-center justify-between text-[11px] font-bold text-[#DCE4FA]">
+            <span id="stageLabelText" class="bg-[#0B0D14]/75 px-2 py-0.5 rounded-md border border-[#3C496E]">ぜんぶの段</span>
+            <span id="enemyWaveCountText" class="bg-[#0B0D14]/75 px-2 py-0.5 rounded-md border border-[#F2B738]/50 text-[#F2B738]">
+              前方の敵：1体
+            </span>
           </div>
-          <button
-            type="button"
-            id="clearInputBtn"
-            class="text-xs font-bold px-3 py-1.5 rounded-lg bg-[#EAE0CA] hover:bg-[#DFD0B2] text-[#1E1B18] border border-[#B8A276] active:scale-95 transition"
-          >
-            けす (C)
-          </button>
+
+          <!-- 迫力あるSVG妖怪群 -->
+          <div id="enemyRow" class="relative z-10 flex items-end justify-center gap-2 pt-1 pb-2"></div>
+
+          <!-- 妖怪の足元にかぶさる大型九九問題＆入力バー -->
+          <div class="relative z-20 -mt-3 bg-[#090C14]/92 border-2 border-[#F2B738] rounded-2xl px-3.5 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.85)]">
+            <div class="flex items-center justify-between gap-2">
+              <div id="questionText" class="text-2xl sm:text-3xl font-black tracking-wider text-[#FFF7E0]">
+                7 × 8 = ?
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div
+                  id="answerDisplay"
+                  class="bg-[#171E33] border border-[#5B6B99] rounded-xl px-3 py-1 text-xl font-black tracking-widest text-[#F2B738] min-w-[62px] text-center"
+                >
+                  <span class="text-[#69769C] text-xs">--</span>
+                </div>
+                <button
+                  type="button"
+                  id="clearInputBtn"
+                  class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-[#27314F] hover:bg-[#344269] text-[#F4EFE6] border border-[#566694] active:scale-95 transition"
+                >
+                  けす
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- 円形数字パッド＋中央「斬」ボタン -->
-      <div class="py-1">
+      <div class="py-0.5">
         <div id="circlePad" class="circle-pad">
           <div class="circle-ring-guide"></div>
-          <!-- 数字ボタンはJSで円形配置 -->
           <button type="button" id="zanBtn" class="zan-center-btn" aria-label="斬る">
             <span class="font-wafu text-3xl font-extrabold leading-none tracking-widest">斬</span>
             <span class="text-[10px] font-bold text-[#FFE8B3] mt-1">けってい</span>
@@ -361,44 +475,43 @@
       </div>
 
       <div class="text-center">
-        <button type="button" id="quitBattleBtn" class="text-xs font-bold text-[#7A6D5E] underline">
-          タイトルにもどる
+        <button type="button" id="quitBattleBtn" class="text-xs font-bold text-[#8E9BBD] underline">
+          撤退（タイトルにもどる）
         </button>
       </div>
     </main>
 
     <!-- ==================== リザルト画面 ==================== -->
     <main id="screenResult" class="hidden flex-1 flex flex-col justify-between py-4 space-y-4">
-      <div class="wafu-panel p-5 text-center space-y-3">
-        <div id="newRecordBanner" class="hidden inline-block text-xs font-black px-3 py-1 rounded-full bg-[#FFF0C2] text-[#9A5B00] border border-[#E5B84B]">
-          🎉 自己ベスト更新！
+      <div class="dark-panel p-5 text-center space-y-3">
+        <div id="newRecordBanner" class="hidden inline-block text-xs font-black px-3 py-1 rounded-full bg-[#362609] text-[#F2B738] border border-[#F2B738]">
+          🔥 自己ベスト更新！
         </div>
-        <div class="text-xs font-bold text-[#6E5C47]" id="resultModeLabel">ぜんぶの段・60秒勝負</div>
-        <div id="resultRankBadge" class="font-wafu text-2xl font-extrabold text-[#B92D1B]">免許皆伝・疾風の剣士</div>
+        <div class="text-xs font-bold text-[#9BA7C7]" id="resultModeLabel">ぜんぶの段・60秒勝負</div>
+        <div id="resultRankBadge" class="font-wafu text-2xl font-extrabold text-[#FF6B61]">紅蓮の疾風剣士</div>
 
         <div class="grid grid-cols-3 gap-2 pt-2">
-          <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-2.5">
-            <div class="text-[10px] font-bold text-[#6E5C47]">とうばつ数</div>
-            <div id="resKoCount" class="text-xl font-black text-[#1E1B18] mt-0.5">0</div>
+          <div class="bg-[#171E33] border border-[#333E5C] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#9BA7C7]">とうばつ数</div>
+            <div id="resKoCount" class="text-xl font-black text-[#FFF7E0] mt-0.5">0</div>
           </div>
-          <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-2.5">
-            <div class="text-[10px] font-bold text-[#6E5C47]">正答率</div>
-            <div id="resAccuracy" class="text-xl font-black text-[#2B5B6C] mt-0.5">0%</div>
+          <div class="bg-[#171E33] border border-[#333E5C] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#9BA7C7]">正答率</div>
+            <div id="resAccuracy" class="text-xl font-black text-[#67D4FF] mt-0.5">0%</div>
           </div>
-          <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-2.5">
-            <div class="text-[10px] font-bold text-[#6E5C47]">最大コンボ</div>
-            <div id="resMaxCombo" class="text-xl font-black text-[#B92D1B] mt-0.5">0</div>
+          <div class="bg-[#171E33] border border-[#333E5C] rounded-xl p-2.5">
+            <div class="text-[10px] font-bold text-[#9BA7C7]">最大コンボ</div>
+            <div id="resMaxCombo" class="text-xl font-black text-[#F2B738] mt-0.5">0</div>
           </div>
         </div>
 
-        <div class="text-xs text-[#574D42]">
-          正解 <span id="resCorrectNum" class="font-bold">0</span> 問 ／ 挑戦 <span id="resTotalNum" class="font-bold">0</span> 問
+        <div class="text-xs text-[#BAC4DF]">
+          正解 <span id="resCorrectNum" class="font-bold text-[#FFF7E0]">0</span> 問 ／ 挑戦 <span id="resTotalNum" class="font-bold text-[#FFF7E0]">0</span> 問
         </div>
       </div>
 
-      <!-- 間違えた問題のふりかえり -->
-      <div id="mistakeReviewBox" class="wafu-panel p-4 space-y-2">
-        <div class="text-xs font-bold text-[#6E5C47]">今回のふりかえり（まちがえた九九）</div>
+      <div id="mistakeReviewBox" class="dark-panel p-4 space-y-2">
+        <div class="text-xs font-bold text-[#F2B738]">今回のふりかえり（まちがえた九九）</div>
         <div id="mistakeList" class="flex flex-wrap gap-1.5 text-xs"></div>
       </div>
 
@@ -406,14 +519,14 @@
         <button
           type="button"
           id="retryBtn"
-          class="py-3.5 rounded-2xl bg-[#C83E2B] text-white font-black text-base shadow-[0_4px_0_#7A1B0E] active:translate-y-0.5 transition"
+          class="py-3.5 rounded-2xl bg-[#E62E2D] text-white font-black text-base border border-[#F2B738] shadow-[0_4px_0_#680909] active:translate-y-0.5 transition"
         >
           もういちど斬る！
         </button>
         <button
           type="button"
           id="resultToTitleBtn"
-          class="py-3.5 rounded-2xl bg-[#FAF5EA] text-[#1E1B18] font-bold text-base border-2 border-[#B8A276] active:translate-y-0.5 transition"
+          class="py-3.5 rounded-2xl bg-[#171E33] text-[#F4EFE6] font-bold text-base border-2 border-[#495782] active:translate-y-0.5 transition"
         >
           モードをえらぶ
         </button>
@@ -422,10 +535,10 @@
 
     <!-- ==================== 戦績一覧画面 ==================== -->
     <main id="screenRecords" class="hidden flex-1 flex flex-col justify-between py-4 space-y-3">
-      <div class="wafu-panel p-4 space-y-3 flex-1 overflow-y-auto max-h-[74vh]">
+      <div class="dark-panel p-4 space-y-3 flex-1 overflow-y-auto max-h-[74vh]">
         <div class="flex items-center justify-between">
-          <h2 class="font-wafu font-extrabold text-lg text-[#1E1B18]">これまでの戦績</h2>
-          <button type="button" id="resetRecordsBtn" class="text-[11px] font-bold text-[#B06A62] underline">
+          <h2 class="font-wafu font-extrabold text-lg text-[#FFF7E0]">これまでの戦績</h2>
+          <button type="button" id="resetRecordsBtn" class="text-[11px] font-bold text-[#FF7B72] underline">
             記録をリセット
           </button>
         </div>
@@ -435,7 +548,7 @@
       <button
         type="button"
         id="closeRecordsBtn"
-        class="w-full py-3.5 rounded-2xl bg-[#1E1B18] text-[#F7F1E3] font-bold text-base"
+        class="w-full py-3.5 rounded-2xl bg-[#27314F] text-[#F4EFE6] border border-[#566694] font-bold text-base"
       >
         もどる
       </button>
@@ -444,24 +557,79 @@
 
   <script>
     const DURATION_SEC = 60;
-    const STORAGE_KEY = 'kuku_zan_records_v1';
-
-    const YOKAI_POOL = [
-      { emoji: '🏮', name: 'ちょうちん小僧' },
-      { emoji: '👺', name: 'こ天狗' },
-      { emoji: '👻', name: 'ひとだま' },
-      { emoji: '☂️', name: 'からかさばけ' },
-      { emoji: '👹', name: 'あかおに' },
-      { emoji: '🐺', name: 'もののけ狼' }
-    ];
-
-    // 時計回りの並び: 1〜9 と 0
+    const STORAGE_KEY = 'kuku_zan_records_v2';
     const CIRCLE_DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+
+    /* 迫力ある独自SVG妖怪定義 */
+    const YOKAI_SVG_DEFS = [
+      {
+        name: '紅蓮鬼武者',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_0_10px_rgba(230,46,45,0.65)]">
+          <path d="M18 28 L10 8 L28 20 Z" fill="#E62E2D"/>
+          <path d="M62 28 L70 8 L52 20 Z" fill="#E62E2D"/>
+          <ellipse cx="40" cy="44" rx="22" ry="20" fill="#2A1218" stroke="#E62E2D" stroke-width="2.5"/>
+          <path d="M24 38 L36 42" stroke="#FFD447" stroke-width="3" stroke-linecap="round"/>
+          <path d="M56 38 L44 42" stroke="#FFD447" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="31" cy="43" r="3" fill="#FF3B24"/>
+          <circle cx="49" cy="43" r="3" fill="#FF3B24"/>
+          <path d="M29 55 Q40 49 51 55" stroke="#F2B738" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M16 64 L40 58 L64 64 L56 75 L24 75 Z" fill="#181C2E" stroke="#8A6B2E" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        name: '鴉天狗',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_0_10px_rgba(124,246,255,0.45)]">
+          <path d="M6 34 L24 42 L16 54 Z" fill="#1C2744" stroke="#7CF6FF" stroke-width="1.5"/>
+          <path d="M74 34 L56 42 L64 54 Z" fill="#1C2744" stroke="#7CF6FF" stroke-width="1.5"/>
+          <circle cx="40" cy="38" r="18" fill="#14192B" stroke="#9AA8D1" stroke-width="2.2"/>
+          <polygon points="36,42 44,42 40,56" fill="#F2B738"/>
+          <path d="M25 32 L36 36" stroke="#FF4D42" stroke-width="2.5"/>
+          <path d="M55 32 L44 36" stroke="#FF4D42" stroke-width="2.5"/>
+          <circle cx="32" cy="37" r="2.8" fill="#FF3B24"/>
+          <circle cx="48" cy="37" r="2.8" fill="#FF3B24"/>
+        </svg>`
+      },
+      {
+        name: '怨霊火',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_0_12px_rgba(242,183,56,0.65)]">
+          <path d="M40 8 C54 22 64 34 60 52 C57 65 48 72 40 72 C32 72 23 65 20 52 C16 34 26 22 40 8 Z" fill="#B81818" stroke="#F2B738" stroke-width="2.2"/>
+          <path d="M40 20 C48 30 52 38 50 50 C48 58 44 62 40 62 C36 62 32 58 30 50 C28 38 32 30 40 20 Z" fill="#FF8C24"/>
+          <circle cx="33" cy="45" r="3.5" fill="#0B0D14"/>
+          <circle cx="47" cy="45" r="3.5" fill="#0B0D14"/>
+          <ellipse cx="40" cy="54" rx="5" ry="3.5" fill="#0B0D14"/>
+        </svg>`
+      },
+      {
+        name: '妖狐',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_0_10px_rgba(255,107,97,0.55)]">
+          <polygon points="18,34 14,10 34,24" fill="#A82424" stroke="#F2B738" stroke-width="1.8"/>
+          <polygon points="62,34 66,10 46,24" fill="#A82424" stroke="#F2B738" stroke-width="1.8"/>
+          <polygon points="16,44 40,66 64,44 54,24 26,24" fill="#2B141D" stroke="#E62E2D" stroke-width="2.2"/>
+          <path d="M25 38 L36 42" stroke="#FFD447" stroke-width="2.5"/>
+          <path d="M55 38 L44 42" stroke="#FFD447" stroke-width="2.5"/>
+          <circle cx="32" cy="42" r="2.6" fill="#7CF6FF"/>
+          <circle cx="48" cy="42" r="2.6" fill="#7CF6FF"/>
+        </svg>`
+      },
+      {
+        name: '大入道',
+        svg: `<svg viewBox="0 0 80 80" class="w-16 h-16 drop-shadow-[0_0_11px_rgba(230,46,45,0.55)]">
+          <path d="M22 68 C18 36 24 14 40 14 C56 14 62 36 58 68 Z" fill="#23192D" stroke="#C79A3B" stroke-width="2.2"/>
+          <circle cx="32" cy="36" r="5" fill="#FF3B24"/>
+          <circle cx="48" cy="36" r="5" fill="#FF3B24"/>
+          <circle cx="32" cy="36" r="2" fill="#FFF7E0"/>
+          <circle cx="48" cy="36" r="2" fill="#FFF7E0"/>
+          <path d="M27 52 L34 49 L40 53 L46 49 L53 52" stroke="#F2B738" stroke-width="2.5" fill="none"/>
+        </svg>`
+      }
+    ];
 
     let soundEnabled = true;
     let audioCtx = null;
+    let bgmTimerId = null;
+    let bgmStep = 0;
 
-    let mode = 'all'; // 'all' | 'dan'
+    let mode = 'all';
     let selectedDans = new Set([7]);
 
     let timeLeft = DURATION_SEC;
@@ -473,14 +641,14 @@
     let attemptCount = 0;
     let mistakes = [];
 
-    let currentQuestion = null; // { a, b, answer }
+    let currentQuestion = null;
     let currentEnemies = [];
     let inputDigits = '';
-    let overwriteNextInput = false;
 
     let statsStore = loadStats();
 
     const el = {
+      appRoot: document.getElementById('appRoot'),
       screenTitle: document.getElementById('screenTitle'),
       screenBattle: document.getElementById('screenBattle'),
       screenResult: document.getElementById('screenResult'),
@@ -538,86 +706,163 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(statsStore));
       } catch (e) {
-        // ignore storage quota errors
+        // ignore
       }
     }
 
-    function getCurrentModeKey() {
-      if (mode === 'all') return 'ALL';
-      const sorted = Array.from(selectedDans).sort((a, b) => a - b);
-      return 'DAN_' + sorted.join('-');
-    }
-
-    function getModeDisplayName(key) {
-      if (key === 'ALL') return 'ぜんぶの段（1〜9の段）';
-      if (key.startsWith('DAN_')) {
-        const dans = key.replace('DAN_', '').split('-');
-        return dans.map((d) => `${d}の段`).join('・');
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       }
-      return key;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
     }
 
-    /* Web Audio API による和風効果音 */
-    function playSlashSound(comboNum) {
+    /* 和風バトルBGM（和太鼓＋三味線風アルペジオ） */
+    function playBgmTick() {
+      if (!soundEnabled || !audioCtx || el.screenBattle.classList.contains('hidden')) return;
+      const now = audioCtx.currentTime;
+      const step = bgmStep % 16;
+      bgmStep += 1;
+
+      // 太鼓のドンドン拍
+      if (step === 0 || step === 6 || step === 8 || step === 14) {
+        const kick = audioCtx.createOscillator();
+        const kGain = audioCtx.createGain();
+        kick.type = 'sine';
+        const isAccent = step === 0 || step === 8;
+        kick.frequency.setValueAtTime(isAccent ? 145 : 120, now);
+        kick.frequency.exponentialRampToValueAtTime(42, now + 0.16);
+        kGain.gain.setValueAtTime(isAccent ? 0.22 : 0.15, now);
+        kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+        kick.connect(kGain);
+        kGain.connect(audioCtx.destination);
+        kick.start(now);
+        kick.stop(now + 0.18);
+      }
+
+      // 陰旋法・都節風の三味線フレーズ（Hz）
+      const scale = [220, 233.08, 293.66, 329.63, 349.23, 440, 466.16, 587.33];
+      const pattern = [0, 2, 4, 5, 4, 2, 6, 5, 0, 3, 4, 7, 5, 4, 2, 1];
+      const freq = scale[pattern[step]];
+
+      const shamisen = audioCtx.createOscillator();
+      const sGain = audioCtx.createGain();
+      shamisen.type = 'sawtooth';
+      shamisen.frequency.setValueAtTime(freq, now);
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1650, now);
+
+      sGain.gain.setValueAtTime(0.045, now);
+      sGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+      shamisen.connect(filter);
+      filter.connect(sGain);
+      sGain.connect(audioCtx.destination);
+      shamisen.start(now);
+      shamisen.stop(now + 0.13);
+    }
+
+    function startBattleBgm() {
+      stopBattleBgm();
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        ensureAudioContext();
+        bgmStep = 0;
+        playBgmTick();
+        bgmTimerId = setInterval(playBgmTick, 190);
+      } catch (e) {
+        // ignore
+      }
+    }
 
+    function stopBattleBgm() {
+      if (bgmTimerId) {
+        clearInterval(bgmTimerId);
+        bgmTimerId = null;
+      }
+    }
+
+    /* やり過ぎ斬撃サウンド（風切り＋刃鳴り＋重低音衝撃＋コンボ倍音） */
+    function playOverdriveSlashSound(comboNum) {
+      if (!soundEnabled) return;
+      try {
+        ensureAudioContext();
         const now = audioCtx.currentTime;
-        // ノイズ（刀の風切り・斬撃音）
-        const bufferSize = audioCtx.sampleRate * 0.14;
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        const power = Math.min(comboNum, 25);
+
+        // 1. 鋭い風切りノイズ
+        const len = Math.floor(audioCtx.sampleRate * (0.16 + Math.min(power * 0.004, 0.08)));
+        const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.3));
         }
         const noise = audioCtx.createBufferSource();
-        noise.buffer = noiseBuffer;
+        noise.buffer = buf;
 
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = 'bandpass';
-        filter.frequency.setValueAtTime(1400 + Math.min(comboNum * 90, 1400), now);
-        filter.Q.value = 1.6;
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.setValueAtTime(1800 + power * 110, now);
+        bp.Q.value = 1.4;
 
-        const gain = audioCtx.createGain();
-        gain.gain.setValueAtTime(0.32, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.14);
+        const nGain = audioCtx.createGain();
+        nGain.gain.setValueAtTime(0.45, now);
+        nGain.gain.exponentialRampToValueAtTime(0.005, now + 0.22);
 
-        noise.connect(filter);
-        filter.connect(gain);
-        gain.connect(audioCtx.destination);
+        noise.connect(bp);
+        bp.connect(nGain);
+        nGain.connect(audioCtx.destination);
         noise.start(now);
 
-        // 金属音・和音アクセント
-        const osc = audioCtx.createOscillator();
-        const oscGain = audioCtx.createGain();
-        osc.type = 'triangle';
-        const baseFreq = 520 + Math.min(comboNum * 28, 420);
-        osc.frequency.setValueAtTime(baseFreq, now);
-        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, now + 0.11);
-        oscGain.gain.setValueAtTime(0.14, now);
-        oscGain.gain.exponentialRampToValueAtTime(0.005, now + 0.12);
-        osc.connect(oscGain);
-        oscGain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 0.12);
+        // 2. 重低音インパクト
+        const sub = audioCtx.createOscillator();
+        const subGain = audioCtx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(150 + power * 4, now);
+        sub.frequency.exponentialRampToValueAtTime(34, now + 0.24);
+        subGain.gain.setValueAtTime(0.42, now);
+        subGain.gain.exponentialRampToValueAtTime(0.005, now + 0.25);
+        sub.connect(subGain);
+        subGain.connect(audioCtx.destination);
+        sub.start(now);
+        sub.stop(now + 0.26);
+
+        // 3. 刃の閃光トーン＆コンボ昇格和音
+        const notes = comboNum >= 10 ? [660, 990, 1320] : comboNum >= 5 ? [587.33, 880] : [523.25];
+        notes.forEach((base, idx) => {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = idx === 0 ? 'triangle' : 'sine';
+          const startAt = now + idx * 0.03;
+          const pitchBoost = 1 + Math.min(power * 0.02, 0.5);
+          osc.frequency.setValueAtTime(base * pitchBoost, startAt);
+          osc.frequency.exponentialRampToValueAtTime(base * pitchBoost * 1.35, startAt + 0.14);
+          g.gain.setValueAtTime(0.18, startAt);
+          g.gain.exponentialRampToValueAtTime(0.004, startAt + 0.16);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(startAt);
+          osc.stop(startAt + 0.17);
+        });
       } catch (e) {
-        // ignore audio errors
+        // ignore
       }
     }
 
     function playKeySound() {
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        ensureAudioContext();
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(740, now);
-        gain.gain.setValueAtTime(0.08, now);
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        gain.gain.setValueAtTime(0.09, now);
         gain.gain.exponentialRampToValueAtTime(0.004, now + 0.045);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -631,15 +876,14 @@
     function playMissSound() {
       if (!soundEnabled) return;
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        ensureAudioContext();
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(175, now);
-        osc.frequency.linearRampToValueAtTime(125, now + 0.16);
-        gain.gain.setValueAtTime(0.1, now);
+        osc.frequency.setValueAtTime(160, now);
+        osc.frequency.linearRampToValueAtTime(105, now + 0.16);
+        gain.gain.setValueAtTime(0.11, now);
         gain.gain.exponentialRampToValueAtTime(0.005, now + 0.17);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
@@ -650,19 +894,22 @@
       }
     }
 
-    /* 画面遷移 */
     function showScreen(targetScreen) {
       [el.screenTitle, el.screenBattle, el.screenResult, el.screenRecords].forEach((sc) => {
         sc.classList.add('hidden');
       });
       targetScreen.classList.remove('hidden');
+      if (targetScreen === el.screenBattle) {
+        startBattleBgm();
+      } else {
+        stopBattleBgm();
+      }
     }
 
-    /* 円形数字ボタン配置 */
     function buildCircleNumberKeys() {
-      const centerX = 148;
-      const centerY = 148;
-      const radius = 114;
+      const centerX = 150;
+      const centerY = 150;
+      const radius = 116;
 
       CIRCLE_DIGITS.forEach((digit, idx) => {
         const angleDeg = -90 + idx * (360 / CIRCLE_DIGITS.length);
@@ -681,7 +928,6 @@
       });
     }
 
-    /* 段選択ボタンの生成 */
     function buildDanButtons() {
       el.danButtonsGrid.innerHTML = '';
       for (let d = 1; d <= 9; d++) {
@@ -690,8 +936,8 @@
         btn.type = 'button';
         btn.className = `py-2 rounded-xl text-xs font-black border-2 transition ${
           active
-            ? 'bg-[#3E6B48] text-white border-[#27462E]'
-            : 'bg-white text-[#4A4035] border-[#DFD0B2]'
+            ? 'bg-[#E62E2D] text-white border-[#F2B738]'
+            : 'bg-[#171E33] text-[#BAC4DF] border-[#333E5C]'
         }`;
         btn.textContent = `${d}の段`;
         btn.addEventListener('click', () => {
@@ -716,34 +962,67 @@
     function setMode(newMode) {
       mode = newMode;
       if (mode === 'all') {
-        el.modeAllBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FFF2EE] border-[#C83E2B] text-[#962819]';
-        el.modeDanBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FAF6EE] border-[#D8C8A8] text-[#4A4035]';
+        el.modeAllBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#2B1218] border-[#E62E2D] text-[#FFF3F0]';
+        el.modeDanBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#171E33] border-[#333E5C] text-[#BAC4DF]';
         el.danPickerWrap.classList.add('hidden');
       } else {
-        el.modeDanBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FFF2EE] border-[#C83E2B] text-[#962819]';
-        el.modeAllBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#FAF6EE] border-[#D8C8A8] text-[#4A4035]';
+        el.modeDanBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#2B1218] border-[#E62E2D] text-[#FFF3F0]';
+        el.modeAllBtn.className = 'py-3 px-3 rounded-xl border-2 text-left transition bg-[#171E33] border-[#333E5C] text-[#BAC4DF]';
         el.danPickerWrap.classList.remove('hidden');
       }
     }
 
+    function getCurrentModeKey() {
+      if (mode === 'all') return 'ALL';
+      const sorted = Array.from(selectedDans).sort((a, b) => a - b);
+      return 'DAN_' + sorted.join('-');
+    }
+
+    function getModeDisplayName(key) {
+      if (key === 'ALL') return 'ぜんぶの段（1〜9の段）';
+      if (key.startsWith('DAN_')) {
+        return key
+          .replace('DAN_', '')
+          .split('-')
+          .map((d) => `${d}の段`)
+          .join('・');
+      }
+      return key;
+    }
+
+    /* コンボに応じたやり過ぎ同時撃破上限 */
     function getCleaveCapacity(currentCombo) {
-      if (currentCombo >= 10) return 3;
-      if (currentCombo >= 5) return 2;
+      if (currentCombo >= 20) return 6;
+      if (currentCombo >= 15) return 5;
+      if (currentCombo >= 10) return 4;
+      if (currentCombo >= 5) return 3;
+      if (currentCombo >= 2) return 2;
       return 1;
     }
 
     function updateComboHUD() {
       el.comboBadge.textContent = `${combo} COMBO`;
-      if (combo >= 10) {
-        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#C83E2B] text-white';
-      } else if (combo >= 5) {
-        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#D99B26] text-[#1E1B18]';
+      const cap = getCleaveCapacity(combo);
+
+      if (combo >= 15) {
+        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#E62E2D] text-[#FFF7E0] border border-[#F2B738] shadow-[0_0_12px_rgba(230,46,45,0.8)]';
+      } else if (combo >= 8) {
+        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#B81616] text-[#F2B738] border border-[#F2B738]';
+      } else if (combo >= 2) {
+        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#2B2212] text-[#F2B738] border border-[#C79A3B]';
       } else {
-        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#F4EBD6] text-[#574D42]';
+        el.comboBadge.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-black bg-[#1D253D] text-[#B7C2E0] border border-[#3E4B73]';
       }
 
-      const cap = getCleaveCapacity(combo);
-      el.cleavePowerText.textContent = cap === 3 ? '一閃：最大3体斬り！' : cap === 2 ? '連撃：最大2体斬り！' : '1撃：最大1体斬り';
+      if (cap >= 5) {
+        el.cleavePowerText.textContent = `修羅乱舞：最大${cap}体一閃！`;
+      } else if (cap >= 3) {
+        el.cleavePowerText.textContent = `紅蓮斬：最大${cap}体薙ぎ払い！`;
+      } else if (cap === 2) {
+        el.cleavePowerText.textContent = '双連斬：最大2体斬り！';
+      } else {
+        el.cleavePowerText.textContent = '単発：最大1体斬り';
+      }
     }
 
     function generateQuestion() {
@@ -758,13 +1037,12 @@
       currentQuestion = { a, b, answer: a * b };
       el.questionText.textContent = `${a} × ${b} = ?`;
       inputDigits = '';
-      overwriteNextInput = false;
       renderAnswerDisplay();
     }
 
     function renderAnswerDisplay() {
       if (!inputDigits) {
-        el.answerDisplay.innerHTML = '<span class="text-[#C4B597] text-base">数字を押す</span>';
+        el.answerDisplay.innerHTML = '<span class="text-[#69769C] text-xs">--</span>';
       } else {
         el.answerDisplay.textContent = inputDigits;
       }
@@ -772,10 +1050,10 @@
 
     function spawnEnemiesForNextWave() {
       const cap = getCleaveCapacity(combo);
-      const count = Math.min(cap, Math.floor(Math.random() * cap) + 1);
+      const count = cap === 1 ? 1 : Math.max(2, Math.floor(Math.random() * cap) + 1);
       currentEnemies = [];
       for (let i = 0; i < count; i++) {
-        const y = YOKAI_POOL[Math.floor(Math.random() * YOKAI_POOL.length)];
+        const y = YOKAI_SVG_DEFS[Math.floor(Math.random() * YOKAI_SVG_DEFS.length)];
         currentEnemies.push(y);
       }
       renderEnemies();
@@ -785,42 +1063,88 @@
       el.enemyRow.innerHTML = '';
       currentEnemies.forEach((y) => {
         const box = document.createElement('div');
-        box.className = 'flex flex-col items-center bg-[#FAF5EA] border-2 border-[#DFD0B2] rounded-2xl px-3 py-2';
+        box.className = 'flex flex-col items-center';
         box.innerHTML = `
-          <span class="text-3xl leading-none" aria-hidden="true">${y.emoji}</span>
-          <span class="text-[10px] font-bold text-[#574D42] mt-1">${y.name}</span>
+          ${y.svg}
+          <span class="text-[10px] font-black text-[#F4EFE6] bg-[#0B0D14]/80 px-1.5 py-0.5 rounded border border-[#495782] -mt-1">${y.name}</span>
         `;
         el.enemyRow.appendChild(box);
       });
       el.enemyWaveCountText.textContent = `前方の敵：${currentEnemies.length}体`;
     }
 
-    function spawnPopup(text, colorClass) {
+    function triggerOverdriveVisuals(comboNum, defeatedNum) {
+      // 斬撃閃光レイヤー（コンボ数で本数が増える）
+      const s1 = document.createElement('div');
+      s1.className = 'slash-line-1';
+      el.battleArena.appendChild(s1);
+      setTimeout(() => s1.remove(), 380);
+
+      if (comboNum >= 4) {
+        const s2 = document.createElement('div');
+        s2.className = 'slash-line-2';
+        el.battleArena.appendChild(s2);
+        setTimeout(() => s2.remove(), 400);
+      }
+
+      if (comboNum >= 9) {
+        const s3 = document.createElement('div');
+        s3.className = 'slash-line-3';
+        el.battleArena.appendChild(s3);
+        setTimeout(() => s3.remove(), 440);
+      }
+
+      // 飛び散る火花（コンボが多いほど大量）
+      const sparkCount = Math.min(8 + comboNum * 2, 32);
+      const colors = ['#FFD447', '#FF4D42', '#7CF6FF', '#FFFFFF'];
+      for (let i = 0; i < sparkCount; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'spark-dot';
+        const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.4;
+        const dist = 55 + Math.random() * 95;
+        sp.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        sp.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        sp.style.background = colors[i % colors.length];
+        sp.style.boxShadow = `0 0 8px ${colors[i % colors.length]}`;
+        el.battleArena.appendChild(sp);
+        setTimeout(() => sp.remove(), 470);
+      }
+
+      // 画面フラッシュ
+      const flash = document.createElement('div');
+      flash.className = 'screen-flash';
+      flash.style.background =
+        comboNum >= 12
+          ? 'radial-gradient(circle, rgba(255,212,71,0.55), rgba(230,46,45,0.35), transparent 75%)'
+          : 'radial-gradient(circle, rgba(255,255,255,0.35), transparent 70%)';
+      document.body.appendChild(flash);
+      setTimeout(() => flash.remove(), 300);
+
+      // 激しい揺れ
+      el.appRoot.classList.remove('heavy-shake');
+      void el.appRoot.offsetWidth;
+      el.appRoot.classList.add('heavy-shake');
+
+      // 撃破ポップアップ
       const pop = document.createElement('div');
-      pop.className = `float-popup text-base ${colorClass}`;
-      pop.textContent = text;
+      pop.className = 'popup-burst text-lg';
+      if (defeatedNum >= 4) {
+        pop.className = 'popup-burst text-xl text-[#FFD447]';
+        pop.textContent = `💥 ${defeatedNum}体まとめて粉砕！`;
+      } else if (defeatedNum >= 2) {
+        pop.className = 'popup-burst text-lg text-[#FF8C42]';
+        pop.textContent = `⚔️ ${defeatedNum}体同時斬撃！`;
+      } else {
+        pop.className = 'popup-burst text-base text-[#FFF7E0]';
+        pop.textContent = '⚡ 一刀両断！';
+      }
       el.battleArena.appendChild(pop);
-      setTimeout(() => pop.remove(), 680);
-    }
-
-    function spawnSlashEffect() {
-      const beam = document.createElement('div');
-      beam.className = 'slash-beam';
-      el.battleArena.appendChild(beam);
-      setTimeout(() => beam.remove(), 360);
-
-      el.battleArena.classList.remove('arena-shake');
-      void el.battleArena.offsetWidth;
-      el.battleArena.classList.add('arena-shake');
+      setTimeout(() => pop.remove(), 720);
     }
 
     function handleDigitPress(digit) {
       playKeySound();
-      if (overwriteNextInput) {
-        inputDigits = digit;
-        overwriteNextInput = false;
-      } else if (inputDigits.length >= 2) {
-        // 2桁入力済みのときは新しい数字で上書きしやすくする
+      if (inputDigits.length >= 2) {
         inputDigits = digit;
       } else {
         inputDigits += digit;
@@ -831,7 +1155,6 @@
     function handleClearPress() {
       playKeySound();
       inputDigits = '';
-      overwriteNextInput = false;
       renderAnswerDisplay();
     }
 
@@ -849,9 +1172,8 @@
         koCount += defeated;
         el.koCountText.textContent = `${koCount} たい`;
 
-        playSlashSound(combo);
-        spawnSlashEffect();
-        spawnPopup(defeated > 1 ? `${defeated}体まとめて斬撃！` : '見事！撃破！', 'text-[#B92D1B]');
+        playOverdriveSlashSound(combo);
+        triggerOverdriveVisuals(combo, defeated);
 
         updateComboHUD();
         generateQuestion();
@@ -862,7 +1184,12 @@
         el.battleArena.classList.remove('miss-shake');
         void el.battleArena.offsetWidth;
         el.battleArena.classList.add('miss-shake');
-        spawnPopup(`こたえは ${currentQuestion.answer}！`, 'text-[#2B5B6C]');
+
+        const pop = document.createElement('div');
+        pop.className = 'popup-burst text-sm text-[#7CF6FF]';
+        pop.textContent = `こたえは ${currentQuestion.answer}！`;
+        el.battleArena.appendChild(pop);
+        setTimeout(() => pop.remove(), 720);
 
         mistakes.push({
           q: `${currentQuestion.a} × ${currentQuestion.b}`,
@@ -872,7 +1199,6 @@
 
         updateComboHUD();
         inputDigits = '';
-        overwriteNextInput = false;
         renderAnswerDisplay();
       }
     }
@@ -909,9 +1235,9 @@
     }
 
     function getTitleRank(ko, accuracy) {
-      if (ko >= 45 && accuracy >= 90) return '神域・九九の剣聖';
-      if (ko >= 30 && accuracy >= 80) return '免許皆伝・疾風の剣士';
-      if (ko >= 18) return '一人前・真剣師範';
+      if (ko >= 65 && accuracy >= 90) return '神域・紅蓮の九九剣神';
+      if (ko >= 42 && accuracy >= 80) return '免許皆伝・修羅の斬撃王';
+      if (ko >= 24) return '一人前・鬼哭の剣士';
       return '修行中・見習い剣士';
     }
 
@@ -940,12 +1266,12 @@
       el.resTotalNum.textContent = String(attemptCount);
 
       if (mistakes.length === 0) {
-        el.mistakeList.innerHTML = '<span class="text-[#3E6B48] font-bold">まちがいなし！すばらしい集中力です！</span>';
+        el.mistakeList.innerHTML = '<span class="text-[#7CF6FF] font-bold">完全ノーミス！圧巻の冴えです！</span>';
       } else {
         el.mistakeList.innerHTML = mistakes
           .map(
             (m) =>
-              `<span class="px-2.5 py-1 rounded-lg bg-[#FFF2EE] border border-[#E8B4AA] text-[#962819] font-bold">${m.q} = ${m.ans}（入力:${m.yours}）</span>`
+              `<span class="px-2.5 py-1 rounded-lg bg-[#2B1218] border border-[#A82424] text-[#FF8C82] font-bold">${m.q} = ${m.ans}（入力:${m.yours}）</span>`
           )
           .join('');
       }
@@ -956,7 +1282,7 @@
     function renderRecordsScreen() {
       const keys = Object.keys(statsStore);
       if (keys.length === 0) {
-        el.recordsTableBody.innerHTML = '<div class="text-center text-[#7A6D5E] py-8">まだ戦績がありません。出陣して記録を残そう！</div>';
+        el.recordsTableBody.innerHTML = '<div class="text-center text-[#8E9BBD] py-8">まだ戦績がありません。出陣して記録を残そう！</div>';
         return;
       }
 
@@ -964,15 +1290,15 @@
         .map((k) => {
           const s = statsStore[k];
           return `
-            <div class="bg-[#FAF5EA] border border-[#DFD0B2] rounded-xl p-3 space-y-1">
-              <div class="font-black text-[#1E1B18] flex items-center justify-between">
+            <div class="bg-[#171E33] border border-[#333E5C] rounded-xl p-3 space-y-1">
+              <div class="font-black text-[#FFF7E0] flex items-center justify-between">
                 <span>${getModeDisplayName(k)}</span>
-                <span class="text-[11px] text-[#6E5C47]">${s.plays}回挑戦</span>
+                <span class="text-[11px] text-[#9BA7C7]">${s.plays}回出陣</span>
               </div>
-              <div class="flex items-center justify-between text-[#574D42]">
-                <span>最高討伐：<strong class="text-[#B92D1B]">${s.bestKo}体</strong></span>
-                <span>最高正答率：<strong>${s.bestAccuracy}%</strong></span>
-                <span>最大コンボ：<strong>${s.bestCombo}</strong></span>
+              <div class="flex items-center justify-between text-[#BAC4DF]">
+                <span>最高討伐：<strong class="text-[#FF6B61]">${s.bestKo}体</strong></span>
+                <span>最高正答率：<strong class="text-[#67D4FF]">${s.bestAccuracy}%</strong></span>
+                <span>最大コンボ：<strong class="text-[#F2B738]">${s.bestCombo}</strong></span>
               </div>
             </div>
           `;
@@ -980,10 +1306,14 @@
         .join('');
     }
 
-    /* イベント登録 */
     el.soundToggleBtn.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
-      el.soundToggleBtn.textContent = soundEnabled ? '🔊 音あり' : '🔇 消音';
+      el.soundToggleBtn.textContent = soundEnabled ? '🔊 音・BGM' : '🔇 消音';
+      if (!soundEnabled) {
+        stopBattleBgm();
+      } else if (!el.screenBattle.classList.contains('hidden')) {
+        startBattleBgm();
+      }
     });
 
     el.homeLogoBtn.addEventListener('click', () => {
