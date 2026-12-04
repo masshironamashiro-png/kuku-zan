@@ -63,6 +63,17 @@
       position: relative;
     }
 
+    /* タイトル上下の余白を均等に揃えるエリア */
+    .title-hero-zone {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px 4px;
+    }
+
     .emaki-banner {
       position: relative;
       background: linear-gradient(90deg, rgba(229, 178, 76, 0.22) 0%, rgba(22, 25, 36, 0.96) 22%, rgba(15, 18, 28, 0.98) 85%, rgba(217, 43, 43, 0.14) 100%);
@@ -382,9 +393,9 @@
     </header>
 
     <!-- ==================== 1. タイトル・出陣メニュー ==================== -->
-    <main id="screenTitle" class="flex-1 flex flex-col justify-between py-2 space-y-2">
-      <!-- ドーンと構えるタイトルロゴ -->
-      <div class="text-center py-1">
+    <main id="screenTitle" class="flex-1 flex flex-col justify-between py-1 space-y-1.5">
+      <!-- 上余白と下余白を均等にする中央ゾーン -->
+      <div class="title-hero-zone">
         <div class="text-[10px] tracking-[0.26em] text-[#E5B24C] font-bold mb-0.5">
           <ruby>和風紅蓮討伐<rt>わふうぐれんとうばつ</rt></ruby>
         </div>
@@ -397,9 +408,8 @@
       </div>
 
       <!-- 3つの出陣モード帯 -->
-      <div class="space-y-2">
-        <!-- ① 修行の道 -->
-        <button type="button" id="selectModeShugyo" class="emaki-banner is-active w-full px-3.5 py-2.5 text-left flex items-center justify-between transition">
+      <div class="space-y-1.5">
+        <button type="button" id="selectModeShugyo" class="emaki-banner is-active w-full px-3.5 py-2 text-left flex items-center justify-between transition">
           <div class="space-y-0.5">
             <div class="font-wafu font-extrabold text-base tracking-wider text-[#FFF7E2] leading-snug">
               <ruby>修行<rt>しゅぎょう</rt></ruby>の<ruby>道<rt>みち</rt></ruby>
@@ -413,22 +423,20 @@
           </span>
         </button>
 
-        <!-- 修行の道のすぐ下に表示される段選択パネル -->
-        <div id="shugyoDanBox" class="emaki-panel px-2.5 py-2 space-y-1.5">
+        <div id="shugyoDanBox" class="emaki-panel px-2.5 py-1.5 space-y-1">
           <div class="text-[10px] font-bold text-[#FFD166] leading-snug">
-            <ruby>段<rt>だん</rt></ruby>をえらぶ（<ruby>主出現<rt>ぬししゅつげん</rt></ruby>：10<ruby>問正解<rt>もんせいかい</rt></ruby>・<ruby>率<rt>りつ</rt></ruby>85%・5<ruby>連撃<rt>れんげき</rt></ruby>）
+            <ruby>段<rt>だん</rt></ruby>をえらぶ（<ruby>主出現<rt>ぬししゅつげん</rt></ruby>：12<ruby>問正解<rt>もんせいかい</rt></ruby>・<ruby>率<rt>りつ</rt></ruby>90%・6<ruby>連撃<rt>れんげき</rt></ruby>）
           </div>
-          <div id="danSelectGrid" class="grid grid-cols-3 gap-1.5"></div>
+          <div id="danSelectGrid" class="grid grid-cols-3 gap-1"></div>
         </div>
 
-        <!-- ② 百鬼夜行 -->
-        <button type="button" id="selectModeHyakki" class="emaki-banner w-full px-3.5 py-2.5 text-left flex items-center justify-between transition">
+        <button type="button" id="selectModeHyakki" class="emaki-banner w-full px-3.5 py-2 text-left flex items-center justify-between transition">
           <div class="space-y-0.5">
             <div class="font-wafu font-extrabold text-base tracking-wider text-[#FFF7E2] leading-snug">
               <ruby>百鬼夜行<rt>ひゃっきやこう</rt></ruby>
             </div>
             <div class="text-[10px] text-[#C8D0E6] leading-relaxed">
-              60<ruby>秒<rt>びょう</rt></ruby>の<ruby>群<rt>む</rt></ruby>れ<ruby>討伐<rt>とうばつ</rt></ruby>・<ruby>記録<rt>きろく</rt></ruby>ランキング
+              60<ruby>秒<rt>びょう</rt></ruby>の<ruby>群<rt>む</rt></ruby>れ<ruby>討伐<rt>とうばつ</rt></ruby>・<ruby>限定妖怪<rt>げんていようかい</rt></ruby>・ランキング
             </div>
           </div>
           <span class="text-[11px] font-bold px-2 py-1 rounded bg-[#090A0F]/70 text-[#D8C7A3] border border-[#5A4C2E] shrink-0">
@@ -436,8 +444,7 @@
           </span>
         </button>
 
-        <!-- ③ ボスラッシュ -->
-        <button type="button" id="selectModeBossRush" class="emaki-banner w-full px-3.5 py-2.5 text-left flex items-center justify-between transition">
+        <button type="button" id="selectModeBossRush" class="emaki-banner w-full px-3.5 py-2 text-left flex items-center justify-between transition">
           <div class="space-y-0.5">
             <div id="bossRushTitleText" class="font-wafu font-extrabold text-base tracking-wider text-[#8C94AD] leading-snug">
               🔒 ボスラッシュ
@@ -452,15 +459,15 @@
         </button>
       </div>
 
-      <div class="space-y-1.5">
-        <button type="button" id="openRankGuideBtn" class="w-full py-2 rounded-lg bg-[#151A29] text-[#E5B24C] border border-[#6E5422] text-[11px] font-bold">
+      <div class="space-y-1.5 pt-0.5">
+        <button type="button" id="openRankGuideBtn" class="w-full py-1.5 rounded-lg bg-[#151A29] text-[#E5B24C] border border-[#6E5422] text-[11px] font-bold">
           🏅 <ruby>結果<rt>けっか</rt></ruby>ランク<ruby>一覧<rt>いちらん</rt></ruby>を<ruby>見<rt>み</rt></ruby>る（S / A / B / C）
         </button>
 
         <button
           type="button"
           id="deployBtn"
-          class="w-full py-3 rounded-xl bg-gradient-to-b from-[#FF3D38] to-[#A81212] text-white font-wafu font-extrabold text-xl tracking-[0.2em] border-2 border-[#FFD166] shadow-[0_4px_0_#4E0606,0_0_20px_rgba(217,43,43,0.45)] active:translate-y-0.5 transition cursor-pointer"
+          class="w-full py-2.5 rounded-xl bg-gradient-to-b from-[#FF3D38] to-[#A81212] text-white font-wafu font-extrabold text-xl tracking-[0.2em] border-2 border-[#FFD166] shadow-[0_4px_0_#4E0606,0_0_20px_rgba(217,43,43,0.45)] active:translate-y-0.5 transition cursor-pointer"
         >
           <ruby>出陣<rt>しゅつじん</rt></ruby>する
         </button>
@@ -483,7 +490,7 @@
 
         <div class="text-center">
           <div id="battleObjectiveText" class="text-[10px] font-black text-[#FFD166]">
-            主出現：正0/10・率0%・連0/5
+            主出現：正0/12・率0%・連0/6
           </div>
           <div id="battleStageName" class="text-[10px] text-[#B5BFD9]">修行：1の段</div>
         </div>
@@ -518,7 +525,7 @@
           <div id="bossHpBarWrap" class="hidden bg-[#07090F]/90 border border-[#FF4D42] rounded-lg px-2 py-1">
             <div class="flex items-center justify-between text-[10px] font-black mb-0.5">
               <span id="bossHpLabel" class="text-[#FF8C82]">主の体力</span>
-              <span id="bossHpValueText" class="text-[#FFD166]">8 / 8</span>
+              <span id="bossHpValueText" class="text-[#FFD166]">11 / 11</span>
             </div>
             <div class="w-full h-2.5 bg-[#26090D] rounded-full overflow-hidden border border-[#7A1920]">
               <div id="bossHpGaugeFill" class="h-full bg-gradient-to-r from-[#FF3B24] via-[#FF7B47] to-[#FFD166] transition-all duration-150" style="width: 100%;"></div>
@@ -655,11 +662,10 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'kuku_zan_guren_v2';
+    const STORAGE_KEY = 'kuku_zan_guren_v3';
     const CIRCLE_DIGITS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
     const STAGE_THEMES = ['stage-theme-moon', 'stage-theme-guren', 'stage-theme-bamboo', 'stage-theme-abyss'];
 
-    /* ステージごとの完全別BGM音階定義 */
     const STAGE_BGM_PATTERNS = {
       'stage-theme-moon': {
         tempo: 185,
@@ -693,7 +699,7 @@
       { id: 'raimei', name: '雷鳴の太刀', attr: '紫電・稲妻', colors: ['#FFFFFF', '#7CF6FF', '#A855F7'], baseFreq: 659.25, unlockHint: '修行を3段制覇で獲得' },
       { id: 'hyouka', name: '氷華の剣', attr: '蒼氷・閃光', colors: ['#FFFFFF', '#A5F3FC', '#38BDF8'], baseFreq: 587.33, unlockHint: '百鬼夜行でAランク以上で獲得' },
       { id: 'youko', name: '妖狐の魔剣', attr: '狐火・紅蓮', colors: ['#FFD166', '#FF4D42', '#F472B6'], baseFreq: 783.99, unlockHint: '修行を全9段制覇で獲得' },
-      { id: 'rush_blade', name: '覇王の断罪刀', attr: '金閃・破魔', colors: ['#FFF7E2', '#FFD166', '#FF2A55'], baseFreq: 880.0, unlockHint: 'ボスラッシュで討伐15体以上で獲得' },
+      { id: 'rush_blade', name: '覇王の断罪刀', attr: '金閃・破魔', colors: ['#FFF7E2', '#FFD166', '#FF2A55'], baseFreq: 880.0, unlockHint: 'ボスラッシュで討伐25体以上で獲得' },
       { id: 'shinken_all', name: '完全制覇・紅蓮神剣', attr: '全属性・神域', colors: ['#FFD166', '#7CF6FF', '#FF4D42'], baseFreq: 987.77, unlockHint: '全9段制覇＋百鬼S＋ボスラッシュSで獲得' }
     ];
 
@@ -708,18 +714,18 @@
       { id: 't_dan8', name: '八ノ段の天狗面', from: '8の段ボス撃破', icon: '👺' },
       { id: 't_dan9', name: '九ノ段の紅蓮宝珠', from: '9の段ボス撃破', icon: '💎' },
       { id: 't_hyakki_a', name: '百鬼夜行の鎮魂鈴', from: '百鬼夜行でAランク以上', icon: '🔔' },
-      { id: 't_bossrush_clear', name: '覇者討伐の黄金兜', from: 'ボスラッシュで討伐10体以上', icon: '👑' },
+      { id: 't_bossrush_clear', name: '覇者討伐の黄金兜', from: 'ボスラッシュで討伐20体以上', icon: '👑' },
       { id: 't_grand_s', name: '剣聖の究極杯', from: '修行全9段制覇＆百鬼S＆ボスラッシュS', icon: '🏆' }
     ];
 
     const RANK_TABLE = [
-      { rank: 'S', title: '神域・九九剣聖', cond: '修行：主撃破 かつ 正答率92%以上 ／ 百鬼・ボス：討伐45以上＆率90%以上' },
-      { rank: 'A', title: '達人・紅蓮剣士', cond: '修行：主撃破 かつ 正答率80%以上 ／ 百鬼・ボス：討伐28以上＆率80%以上' },
-      { rank: 'B', title: '一人前・鬼斬り侍', cond: '修行：主撃破 ／ 百鬼・ボス：討伐15以上' },
+      { rank: 'S', title: '神域・九九剣聖', cond: '修行：主撃破＆率96%以上 ／ 百鬼：討伐58以上＆率94%以上 ／ ボス：討伐52以上＆率92%以上' },
+      { rank: 'A', title: '達人・紅蓮剣士', cond: '修行：主撃破＆率86%以上 ／ 百鬼：討伐36以上＆率85%以上 ／ ボス：討伐32以上＆率84%以上' },
+      { rank: 'B', title: '一人前・鬼斬り侍', cond: '修行：主撃破 ／ 百鬼：討伐20以上 ／ ボス：討伐16以上' },
       { rank: 'C', title: '修行中・見習い剣士', cond: '上記未満' }
     ];
 
-    /* 通常妖怪（8種）＋ 超レア妖怪（1種）＋ 条件付き隠し妖怪（1種） */
+    /* 妖怪カタログ：通常(8) + 累計討伐解放(2) + 百鬼夜行限定(2) + 超レア(1) + 隠し(1) = 14種 */
     const YOKAI_CATALOG = [
       {
         id: 'y_onibi',
@@ -741,8 +747,6 @@
         svg: `<svg viewBox="0 0 88 88" class="w-20 h-20 drop-shadow-[0_0_10px_rgba(255,209,102,0.55)]">
           <rect x="34" y="10" width="20" height="5" rx="2" fill="#8E651B"/>
           <ellipse cx="44" cy="44" rx="24" ry="26" fill="#9E2424" stroke="#E5B24C" stroke-width="2.2"/>
-          <path d="M22 36 Q44 40 66 36" stroke="#F5EFE2" stroke-width="1.6" fill="none" opacity="0.6"/>
-          <path d="M21 50 Q44 54 67 50" stroke="#F5EFE2" stroke-width="1.6" fill="none" opacity="0.6"/>
           <circle cx="35" cy="42" r="4.5" fill="#FFF7E2"/>
           <circle cx="35" cy="42" r="2" fill="#090A0F"/>
           <path d="M32 58 Q44 68 56 58 Z" fill="#FFF7E2"/>
@@ -810,7 +814,6 @@
           <ellipse cx="44" cy="48" rx="22" ry="18" fill="#231438" stroke="#E5B24C" stroke-width="2"/>
           <ellipse cx="35" cy="46" rx="4" ry="2.5" fill="#FFD166"/>
           <ellipse cx="53" cy="46" rx="4" ry="2.5" fill="#FFD166"/>
-          <path d="M22 48 L30 50 M22 54 L30 53 M66 48 L58 50 M66 54 L58 53" stroke="#F472B6" stroke-width="1.6"/>
         </svg>`
       },
       {
@@ -828,10 +831,66 @@
         </svg>`
       },
       {
+        id: 'y_ko_120',
+        name: '百戦の鉄面鬼',
+        rarity: '討伐解放',
+        reqKo: 120,
+        hint: '累計討伐120体以上で出現',
+        svg: `<svg viewBox="0 0 88 88" class="w-20 h-20 drop-shadow-[0_0_14px_rgba(251,146,60,0.75)]">
+          <polygon points="24,34 14,12 36,26" fill="#EA580C" stroke="#FFD166" stroke-width="2"/>
+          <polygon points="64,34 74,12 52,26" fill="#EA580C" stroke="#FFD166" stroke-width="2"/>
+          <rect x="22" y="34" width="44" height="40" rx="14" fill="#374151" stroke="#F59E0B" stroke-width="2.4"/>
+          <circle cx="35" cy="50" r="4" fill="#FF3B24"/>
+          <circle cx="53" cy="50" r="4" fill="#FF3B24"/>
+        </svg>`
+      },
+      {
+        id: 'y_ko_300',
+        name: '千刃の妖鴉',
+        rarity: '討伐解放',
+        reqKo: 300,
+        hint: '累計討伐300体以上で出現',
+        svg: `<svg viewBox="0 0 88 88" class="w-20 h-20 drop-shadow-[0_0_16px_rgba(168,85,247,0.85)]">
+          <polygon points="10,42 32,48 20,66" fill="#4C1D95" stroke="#E879F9" stroke-width="2"/>
+          <polygon points="78,42 56,48 68,66" fill="#4C1D95" stroke="#E879F9" stroke-width="2"/>
+          <ellipse cx="44" cy="48" rx="20" ry="22" fill="#1E1B4B" stroke="#E879F9" stroke-width="2.4"/>
+          <polygon points="40,50 48,50 44,64" fill="#FFD166"/>
+          <circle cx="37" cy="44" r="3" fill="#7CF6FF"/>
+          <circle cx="51" cy="44" r="3" fill="#7CF6FF"/>
+        </svg>`
+      },
+      {
+        id: 'y_hyakki_1',
+        name: '夜行の提灯侍',
+        rarity: '百鬼限定',
+        modeOnly: 'hyakki',
+        hint: '百鬼夜行のみで出現',
+        svg: `<svg viewBox="0 0 88 88" class="w-20 h-20 drop-shadow-[0_0_14px_rgba(244,63,94,0.75)]">
+          <ellipse cx="44" cy="46" rx="22" ry="24" fill="#881337" stroke="#FDA4AF" stroke-width="2.2"/>
+          <path d="M22 36 L66 36 M22 54 L66 54" stroke="#FDA4AF" stroke-width="2"/>
+          <circle cx="35" cy="45" r="3.5" fill="#FFD166"/>
+          <circle cx="53" cy="45" r="3.5" fill="#FFD166"/>
+        </svg>`
+      },
+      {
+        id: 'y_hyakki_2',
+        name: '影縫いの絡繰猫',
+        rarity: '百鬼限定',
+        modeOnly: 'hyakki',
+        hint: '百鬼夜行で12連撃以上＆出現',
+        svg: `<svg viewBox="0 0 88 88" class="w-20 h-20 drop-shadow-[0_0_15px_rgba(56,189,248,0.8)]">
+          <polygon points="22,36 16,14 36,26" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+          <polygon points="66,36 72,14 52,26" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+          <ellipse cx="44" cy="48" rx="22" ry="18" fill="#1E293B" stroke="#7CF6FF" stroke-width="2.2"/>
+          <circle cx="35" cy="46" r="3.5" fill="#7CF6FF"/>
+          <circle cx="53" cy="46" r="3.5" fill="#7CF6FF"/>
+        </svg>`
+      },
+      {
         id: 'y_rare_kinu',
         name: '黄金福招き',
         rarity: '超レア',
-        hint: 'ごくまれにひょっこり出現',
+        hint: 'ごくまれにひょっこり出現（約2.5%）',
         svg: `<svg viewBox="0 0 88 88" class="w-20 h-20 drop-shadow-[0_0_16px_rgba(255,209,102,0.95)]">
           <circle cx="44" cy="46" r="24" fill="#B45309" stroke="#FFF7E2" stroke-width="2.5"/>
           <circle cx="44" cy="46" r="18" fill="#FBBF24"/>
@@ -844,7 +903,7 @@
         id: 'y_secret_kagura',
         name: '神楽の幻狐',
         rarity: '隠し',
-        hint: '10連撃以上かつ誤答0で出現',
+        hint: '15連撃以上かつ誤答0で低確率出現',
         svg: `<svg viewBox="0 0 88 88" class="w-20 h-20 drop-shadow-[0_0_18px_rgba(124,246,255,0.9)]">
           <polygon points="22,38 14,10 38,26" fill="#7CF6FF" stroke="#FFD166" stroke-width="2"/>
           <polygon points="66,38 74,10 50,26" fill="#7CF6FF" stroke="#FFD166" stroke-width="2"/>
@@ -856,12 +915,13 @@
       }
     ];
 
-    /* 強敵化した1の段〜9の段ボス（maxHpを増量） */
+    /* 各段の主（HP増量）＋ 百鬼夜行限定ボス ＋ ボスラッシュ限定ボス */
     const BOSS_BY_DAN = {
       1: {
         id: 'b_dan1',
         name: '一ノ主・白面金毛',
-        maxHp: 8,
+        sub: '修行1の段ボス',
+        maxHp: 11,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_16px_rgba(255,209,102,0.85)]">
           <polygon points="24,42 16,12 40,30" fill="#FFF7E2" stroke="#E5B24C" stroke-width="2.5"/>
           <polygon points="76,42 84,12 60,30" fill="#FFF7E2" stroke="#E5B24C" stroke-width="2.5"/>
@@ -874,12 +934,12 @@
       2: {
         id: 'b_dan2',
         name: '二ノ主・双角赤鬼',
-        maxHp: 8,
+        sub: '修行2の段ボス',
+        maxHp: 11,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_16px_rgba(255,59,36,0.85)]">
           <path d="M26 36 L14 8 L38 26 Z" fill="#FF3B24"/>
           <path d="M74 36 L86 8 L62 26 Z" fill="#FF3B24"/>
           <rect x="22" y="34" width="56" height="48" rx="18" fill="#4A0D12" stroke="#FFD166" stroke-width="2.8"/>
-          <path d="M30 48 L44 53 M70 48 L56 53" stroke="#FFD166" stroke-width="3.5"/>
           <circle cx="38" cy="54" r="4" fill="#FFD166"/>
           <circle cx="62" cy="54" r="4" fill="#FFD166"/>
           <path d="M34 69 L42 64 L50 70 L58 64 L66 69" stroke="#FF6B61" stroke-width="3" fill="none"/>
@@ -888,7 +948,8 @@
       3: {
         id: 'b_dan3',
         name: '三ノ主・嵐呼大天狗',
-        maxHp: 9,
+        sub: '修行3の段ボス',
+        maxHp: 12,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_16px_rgba(124,246,255,0.75)]">
           <path d="M8 46 L30 54 L18 72 Z" fill="#1E293B" stroke="#7CF6FF" stroke-width="2"/>
           <path d="M92 46 L70 54 L82 72 Z" fill="#1E293B" stroke="#7CF6FF" stroke-width="2"/>
@@ -901,31 +962,32 @@
       4: {
         id: 'b_dan4',
         name: '四ノ主・紫電雷獣',
-        maxHp: 10,
+        sub: '修行4の段ボス',
+        maxHp: 13,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_16px_rgba(168,85,247,0.85)]">
           <path d="M50 8 L60 28 L44 28 L54 44" stroke="#7CF6FF" stroke-width="3.5" fill="none"/>
           <ellipse cx="50" cy="58" rx="30" ry="22" fill="#1E1338" stroke="#C084FC" stroke-width="2.8"/>
           <circle cx="37" cy="54" r="4.5" fill="#7CF6FF"/>
           <circle cx="63" cy="54" r="4.5" fill="#7CF6FF"/>
-          <path d="M35 68 L44 63 L50 69 L56 63 L65 68" stroke="#FFD166" stroke-width="2.8" fill="none"/>
         </svg>`
       },
       5: {
         id: 'b_dan5',
         name: '五ノ主・古文書ぬらり',
-        maxHp: 10,
+        sub: '修行5の段ボス',
+        maxHp: 13,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_16px_rgba(229,178,76,0.85)]">
           <path d="M22 84 C20 44 28 18 50 18 C72 18 80 44 78 84 Z" fill="#2A2118" stroke="#FFD166" stroke-width="2.8"/>
           <circle cx="39" cy="46" r="4.5" fill="#FF4D42"/>
           <circle cx="61" cy="46" r="4.5" fill="#FF4D42"/>
           <path d="M34 62 Q50 72 66 62" stroke="#FFD166" stroke-width="3" fill="none"/>
-          <rect x="34" y="22" width="32" height="6" rx="2" fill="#E5B24C"/>
         </svg>`
       },
       6: {
         id: 'b_dan6',
         name: '六ノ主・鋼鉄鎧武者',
-        maxHp: 11,
+        sub: '修行6の段ボス',
+        maxHp: 14,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_16px_rgba(148,163,184,0.8)]">
           <path d="M20 38 L50 14 L80 38 L74 82 L26 82 Z" fill="#1E293B" stroke="#E5B24C" stroke-width="2.8"/>
           <path d="M28 48 L72 48" stroke="#FF3B24" stroke-width="5"/>
@@ -936,11 +998,11 @@
       7: {
         id: 'b_dan7',
         name: '七ノ主・深淵黒龍',
-        maxHp: 12,
+        sub: '修行7の段ボス',
+        maxHp: 15,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_18px_rgba(239,68,68,0.9)]">
           <path d="M28 38 L12 10 L38 26 L50 8 L62 26 L88 10 L72 38 Z" fill="#991B1B" stroke="#FFD166" stroke-width="2"/>
           <ellipse cx="50" cy="58" rx="28" ry="24" fill="#11131C" stroke="#EF4444" stroke-width="2.8"/>
-          <path d="M34 52 L45 56 M66 52 L55 56" stroke="#FFD166" stroke-width="3"/>
           <circle cx="39" cy="57" r="3.5" fill="#FF3B24"/>
           <circle cx="61" cy="57" r="3.5" fill="#FF3B24"/>
         </svg>`
@@ -948,10 +1010,10 @@
       8: {
         id: 'b_dan8',
         name: '八ノ主・八咫烏将軍',
-        maxHp: 12,
+        sub: '修行8の段ボス',
+        maxHp: 15,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_18px_rgba(251,191,36,0.85)]">
           <circle cx="50" cy="52" r="28" fill="#18181B" stroke="#FBBF24" stroke-width="3"/>
-          <circle cx="50" cy="52" r="21" fill="none" stroke="#EF4444" stroke-width="1.6" stroke-dasharray="4 3"/>
           <polygon points="44,54 56,54 50,74" fill="#FBBF24"/>
           <circle cx="38" cy="47" r="4" fill="#EF4444"/>
           <circle cx="62" cy="47" r="4" fill="#EF4444"/>
@@ -960,16 +1022,44 @@
       9: {
         id: 'b_dan9',
         name: '九ノ主・紅蓮大魔王',
-        maxHp: 13,
+        sub: '修行9の段ボス',
+        maxHp: 16,
         svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_22px_rgba(255,61,56,0.95)]">
           <polygon points="22,36 8,6 38,24" fill="#FF3B24" stroke="#FFD166" stroke-width="2"/>
           <polygon points="78,36 92,6 62,24" fill="#FF3B24" stroke="#FFD166" stroke-width="2"/>
-          <polygon points="50,24 57,10 64,24" fill="#FFD166"/>
           <ellipse cx="50" cy="56" rx="30" ry="26" fill="#2A070C" stroke="#FFD166" stroke-width="3"/>
-          <path d="M30 48 L45 53 M70 48 L55 53" stroke="#FFD166" stroke-width="3.5"/>
           <circle cx="38" cy="54" r="4.5" fill="#7CF6FF"/>
           <circle cx="62" cy="54" r="4.5" fill="#7CF6FF"/>
-          <path d="M32 70 Q50 60 68 70" stroke="#FF4D42" stroke-width="3.5" fill="none"/>
+        </svg>`
+      }
+    };
+
+    const SPECIAL_BOSSES = {
+      hyakki_lord: {
+        id: 'b_hyakki_lord',
+        name: '百鬼総大将・夜行大鬼',
+        sub: '百鬼夜行限定ボス（18連撃＆誤答0で乱入）',
+        maxHp: 14,
+        svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_22px_rgba(244,63,94,0.95)]">
+          <polygon points="20,38 10,8 36,24" fill="#F43F5E" stroke="#FFD166" stroke-width="2"/>
+          <polygon points="80,38 90,8 64,24" fill="#F43F5E" stroke="#FFD166" stroke-width="2"/>
+          <circle cx="50" cy="56" r="28" fill="#4C0519" stroke="#FDA4AF" stroke-width="3"/>
+          <circle cx="38" cy="52" r="4.5" fill="#FFD166"/>
+          <circle cx="62" cy="52" r="4.5" fill="#FFD166"/>
+          <path d="M34 68 Q50 76 66 68" stroke="#FDA4AF" stroke-width="3" fill="none"/>
+        </svg>`
+      },
+      rush_lord: {
+        id: 'b_rush_lord',
+        name: '神域守護龍・ククジン',
+        sub: 'ボスラッシュ限定ボス（5体撃破＆正答率90%以上で出現）',
+        maxHp: 16,
+        svg: `<svg viewBox="0 0 100 100" class="w-28 h-28 drop-shadow-[0_0_24px_rgba(124,246,255,0.95)]">
+          <polygon points="22,36 6,10 38,24" fill="#38BDF8" stroke="#FFD166" stroke-width="2"/>
+          <polygon points="78,36 94,10 62,24" fill="#38BDF8" stroke="#FFD166" stroke-width="2"/>
+          <ellipse cx="50" cy="56" rx="30" ry="25" fill="#0F172A" stroke="#7CF6FF" stroke-width="3"/>
+          <circle cx="38" cy="52" r="4.5" fill="#FFD166"/>
+          <circle cx="62" cy="52" r="4.5" fill="#FFD166"/>
         </svg>`
       }
     };
@@ -985,6 +1075,8 @@
             equippedSword: parsed.equippedSword || 'guren',
             unlockedTreasures: Array.isArray(parsed.unlockedTreasures) ? parsed.unlockedTreasures : [],
             seenYokaiIds: Array.isArray(parsed.seenYokaiIds) ? parsed.seenYokaiIds : [],
+            yokaiKillCounts: parsed.yokaiKillCounts && typeof parsed.yokaiKillCounts === 'object' ? parsed.yokaiKillCounts : {},
+            totalKoAllTime: Number(parsed.totalKoAllTime) || 0,
             hyakkiRanking: Array.isArray(parsed.hyakkiRanking) ? parsed.hyakkiRanking : [],
             bossRushRanking: Array.isArray(parsed.bossRushRanking) ? parsed.bossRushRanking : []
           };
@@ -998,6 +1090,8 @@
         equippedSword: 'guren',
         unlockedTreasures: [],
         seenYokaiIds: [],
+        yokaiKillCounts: {},
+        totalKoAllTime: 0,
         hyakkiRanking: [],
         bossRushRanking: []
       };
@@ -1014,7 +1108,7 @@
     let saveData = loadSaveData();
     let selectedMode = 'shugyo';
     let selectedDan = 1;
-    let activeCollectionTab = 'swords'; // 'swords' | 'treasures' | 'yokai'
+    let activeCollectionTab = 'swords';
 
     let soundEnabled = true;
     let audioCtx = null;
@@ -1027,6 +1121,7 @@
     let battleStartPerf = 0;
     let timerInterval = null;
     let koCount = 0;
+    let bossesDefeatedInRun = 0;
     let combo = 0;
     let maxCombo = 0;
     let correctCount = 0;
@@ -1034,6 +1129,7 @@
     let mistakes = [];
 
     let bossSpawned = false;
+    let specialBossTriggered = false;
     let currentBoss = null;
     let currentEnemies = [];
     let currentQuestion = null;
@@ -1174,7 +1270,6 @@
       }
     }
 
-    /* ボス討伐・切替時の達成感ファンファーレ */
     function playBossVictoryFanfare() {
       if (!soundEnabled) return;
       try {
@@ -1291,8 +1386,13 @@
       if (!id) return;
       if (!saveData.seenYokaiIds.includes(id)) {
         saveData.seenYokaiIds.push(id);
-        persistSaveData();
       }
+    }
+
+    function recordKillYokai(id, amount) {
+      if (!id || amount <= 0) return;
+      saveData.yokaiKillCounts[id] = (saveData.yokaiKillCounts[id] || 0) + amount;
+      saveData.totalKoAllTime += amount;
     }
 
     function showScreen(target) {
@@ -1344,7 +1444,7 @@
         const isSelected = selectedDan === d;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `py-1.5 px-2 rounded-lg text-[11px] font-black border transition flex items-center justify-between ${
+        btn.className = `py-1 px-2 rounded-lg text-[11px] font-black border transition flex items-center justify-between ${
           isSelected
             ? 'bg-[#361217] text-[#FFF7E2] border-[#FFD166]'
             : 'bg-[#141929] text-[#C8D0E6] border-[#2E3854]'
@@ -1455,10 +1555,10 @@
         if (bossSpawned && currentBoss) {
           el.battleObjectiveText.innerHTML = `【${currentBoss.name}】HP ${Math.max(0, currentBoss.hp)}/${currentBoss.maxHp}`;
         } else {
-          el.battleObjectiveText.textContent = `主出現：正${correctCount}/10・率${acc}%・連${combo}/5`;
+          el.battleObjectiveText.textContent = `主出現：正${correctCount}/12・率${acc}%・連${combo}/6`;
         }
       } else if (selectedMode === 'bossrush') {
-        el.battleObjectiveText.textContent = '主撃破ごとに ＋5.0秒 延長！';
+        el.battleObjectiveText.textContent = `討伐${bossesDefeatedInRun}体・主撃破で＋5.0秒`;
       } else {
         el.battleObjectiveText.textContent = `正答率：${acc}% ／ 最大連撃：${maxCombo}`;
       }
@@ -1476,16 +1576,40 @@
     }
 
     function pickNormalOrSpecialYokai() {
-      // 隠し妖怪条件：10連撃以上かつ誤答0で6%の確率で神楽の幻狐
-      if (combo >= 10 && mistakes.length === 0 && Math.random() < 0.08) {
+      const acc = attemptCount > 0 ? (correctCount / attemptCount) * 100 : 100;
+
+      // 隠し妖怪：15連撃以上かつ誤答0で3%の低確率
+      if (combo >= 15 && mistakes.length === 0 && Math.random() < 0.03) {
         const secret = YOKAI_CATALOG.find((y) => y.id === 'y_secret_kagura');
         if (secret) return secret;
       }
-      // 超レア妖怪：5%で黄金福招き
-      if (Math.random() < 0.05) {
+
+      // 超レア妖怪：約2.5%の低確率
+      if (Math.random() < 0.025) {
         const rare = YOKAI_CATALOG.find((y) => y.id === 'y_rare_kinu');
         if (rare) return rare;
       }
+
+      // 百鬼夜行限定妖怪
+      if (selectedMode === 'hyakki') {
+        if (combo >= 12 && acc >= 90 && Math.random() < 0.25) {
+          const h2 = YOKAI_CATALOG.find((y) => y.id === 'y_hyakki_2');
+          if (h2) return h2;
+        }
+        if (Math.random() < 0.28) {
+          const h1 = YOKAI_CATALOG.find((y) => y.id === 'y_hyakki_1');
+          if (h1) return h1;
+        }
+      }
+
+      // 累計討伐数で解放される妖怪
+      const koUnlocked = YOKAI_CATALOG.filter(
+        (y) => y.rarity === '討伐解放' && saveData.totalKoAllTime >= (y.reqKo || 999999)
+      );
+      if (koUnlocked.length > 0 && Math.random() < 0.25) {
+        return koUnlocked[Math.floor(Math.random() * koUnlocked.length)];
+      }
+
       const normals = YOKAI_CATALOG.filter((y) => y.rarity === '通常');
       return normals[Math.floor(Math.random() * normals.length)];
     }
@@ -1493,7 +1617,17 @@
     function createBossInstance(danNum) {
       const base = BOSS_BY_DAN[danNum] || BOSS_BY_DAN[1];
       return {
-        danNum,
+        id: base.id,
+        name: base.name,
+        svg: base.svg,
+        maxHp: base.maxHp,
+        hp: base.maxHp
+      };
+    }
+
+    function createSpecialBossInstance(key) {
+      const base = SPECIAL_BOSSES[key];
+      return {
         id: base.id,
         name: base.name,
         svg: base.svg,
@@ -1504,16 +1638,18 @@
 
     function spawnWaveEnemies() {
       currentEnemies = [];
-      if (selectedMode === 'shugyo') {
-        const acc = attemptCount > 0 ? Math.round((correctCount / attemptCount) * 100) : 0;
+      const acc = attemptCount > 0 ? Math.round((correctCount / attemptCount) * 100) : 0;
 
-        if (!bossSpawned && correctCount >= 10 && acc >= 85 && maxCombo >= 5) {
+      if (selectedMode === 'shugyo') {
+        if (!bossSpawned && correctCount >= 12 && acc >= 90 && maxCombo >= 6) {
           bossSpawned = true;
+          // ボス登場時にCOMBOを最初から（0）にリセット！
+          combo = 0;
           currentBoss = createBossInstance(selectedDan);
           recordSeenYokai(currentBoss.id);
           el.battleArena.classList.remove(activeThemeClass);
           el.battleArena.classList.add('stage-theme-boss');
-          showBossCutin(currentBoss.name, `強敵・体力 ${currentBoss.maxHp} を削り切れ！`);
+          showBossCutin(currentBoss.name, `COMBOリセット！強敵HP ${currentBoss.maxHp} を削り切れ！`);
           startBgm();
           currentEnemies.push({ id: currentBoss.id, name: currentBoss.name, svg: currentBoss.svg, isBoss: true });
         } else if (bossSpawned && currentBoss) {
@@ -1529,18 +1665,40 @@
         }
       } else if (selectedMode === 'bossrush') {
         if (!currentBoss || currentBoss.hp <= 0) {
-          const danNum = ((koCount + 1) % 9) || 9;
-          currentBoss = createBossInstance(danNum);
+          // 5体撃破＆正答率90%以上でボスラッシュ限定ボス出現
+          if (!specialBossTriggered && bossesDefeatedInRun >= 5 && acc >= 90) {
+            specialBossTriggered = true;
+            currentBoss = createSpecialBossInstance('rush_lord');
+            showBossCutin(currentBoss.name, 'ボスラッシュ限定強敵・現界！');
+          } else {
+            const danNum = ((bossesDefeatedInRun + 1) % 9) || 9;
+            currentBoss = createBossInstance(danNum);
+          }
           recordSeenYokai(currentBoss.id);
         }
         currentEnemies.push({ id: currentBoss.id, name: currentBoss.name, svg: currentBoss.svg, isBoss: true });
       } else {
-        const cap = getCleaveCount(combo);
-        const n = Math.min(cap, Math.floor(Math.random() * cap) + 1);
-        for (let i = 0; i < n; i++) {
-          const y = pickNormalOrSpecialYokai();
-          recordSeenYokai(y.id);
-          currentEnemies.push({ id: y.id, name: y.name, svg: y.svg, isBoss: false, rarity: y.rarity });
+        // 百鬼夜行：18連撃以上かつ誤答0で限定ボス「百鬼総大将・夜行大鬼」が乱入
+        if (!specialBossTriggered && combo >= 18 && mistakes.length === 0) {
+          specialBossTriggered = true;
+          bossSpawned = true;
+          currentBoss = createSpecialBossInstance('hyakki_lord');
+          recordSeenYokai(currentBoss.id);
+          el.battleArena.classList.remove(activeThemeClass);
+          el.battleArena.classList.add('stage-theme-boss');
+          showBossCutin(currentBoss.name, '百鬼夜行限定ボス乱入！');
+          startBgm();
+          currentEnemies.push({ id: currentBoss.id, name: currentBoss.name, svg: currentBoss.svg, isBoss: true });
+        } else if (bossSpawned && currentBoss) {
+          currentEnemies.push({ id: currentBoss.id, name: currentBoss.name, svg: currentBoss.svg, isBoss: true });
+        } else {
+          const cap = getCleaveCount(combo);
+          const n = Math.min(cap, Math.floor(Math.random() * cap) + 1);
+          for (let i = 0; i < n; i++) {
+            const y = pickNormalOrSpecialYokai();
+            recordSeenYokai(y.id);
+            currentEnemies.push({ id: y.id, name: y.name, svg: y.svg, isBoss: false, rarity: y.rarity });
+          }
         }
       }
 
@@ -1557,6 +1715,10 @@
           ? 'bg-[#12263A] text-[#7CF6FF] border border-[#7CF6FF]'
           : en.rarity === '超レア'
           ? 'bg-[#452406] text-[#FFD166] border border-[#FFD166]'
+          : en.rarity === '百鬼限定'
+          ? 'bg-[#4C0519] text-[#FDA4AF] border border-[#FDA4AF]'
+          : en.rarity === '討伐解放'
+          ? 'bg-[#2E1065] text-[#E879F9] border border-[#E879F9]'
           : 'bg-[#07090F]/85 text-[#F5EFE2] border border-[#495782]';
 
         const wrap = document.createElement('div');
@@ -1658,7 +1820,7 @@
         triggerOverdriveEffect();
 
         if (isBossFight && currentBoss) {
-          const dmg = combo >= 9 ? 2 : 1;
+          const dmg = combo >= 10 ? 2 : 1;
           currentBoss.hp -= dmg;
 
           if (currentBoss.hp > 0) {
@@ -1669,8 +1831,9 @@
             return;
           }
 
-          // ボス撃破演出＆音
           koCount += 1;
+          bossesDefeatedInRun += 1;
+          recordKillYokai(currentBoss.id, 1);
           playBossVictoryFanfare();
 
           if (selectedMode === 'shugyo') {
@@ -1689,10 +1852,23 @@
             spawnWaveEnemies();
             return;
           }
+
+          // 百鬼夜行の乱入ボス撃破後
+          bossSpawned = false;
+          currentBoss = null;
+          el.battleArena.classList.remove('stage-theme-boss');
+          el.battleArena.classList.add(activeThemeClass);
+          showBossVictoryBanner('夜行大鬼 撃破！', '群れ討伐再開！');
+          startBgm();
+          updateBattleHud();
+          nextProblem();
+          spawnWaveEnemies();
+          return;
         }
 
         const defeated = currentEnemies.length;
         koCount += defeated;
+        currentEnemies.forEach((en) => recordKillYokai(en.id, 1));
         showFloatMessage(defeated > 1 ? `${defeated}体一閃！` : '撃破！', '#FFD166');
 
         updateBattleHud();
@@ -1723,12 +1899,14 @@
       bonusSecondsTotal = 0;
       penaltySecondsTotal = 0;
       koCount = 0;
+      bossesDefeatedInRun = 0;
       combo = 0;
       maxCombo = 0;
       correctCount = 0;
       attemptCount = 0;
       mistakes = [];
       bossSpawned = false;
+      specialBossTriggered = false;
       currentBoss = null;
 
       if (selectedMode === 'shugyo') {
@@ -1756,14 +1934,20 @@
 
     function computeRank(ko, acc, bossDefeated) {
       if (selectedMode === 'shugyo') {
-        if (bossDefeated && acc >= 92) return { letter: 'S', title: '神域・九九剣聖' };
-        if (bossDefeated && acc >= 80) return { letter: 'A', title: '達人・紅蓮剣士' };
+        if (bossDefeated && acc >= 96) return { letter: 'S', title: '神域・九九剣聖' };
+        if (bossDefeated && acc >= 86) return { letter: 'A', title: '達人・紅蓮剣士' };
         if (bossDefeated) return { letter: 'B', title: '一人前・鬼斬り侍' };
         return { letter: 'C', title: '修行中・見習い剣士' };
       }
-      if (ko >= 45 && acc >= 90) return { letter: 'S', title: '神域・九九剣聖' };
-      if (ko >= 28 && acc >= 80) return { letter: 'A', title: '達人・紅蓮剣士' };
-      if (ko >= 15) return { letter: 'B', title: '一人前・鬼斬り侍' };
+      if (selectedMode === 'bossrush') {
+        if (ko >= 52 && acc >= 92) return { letter: 'S', title: '神域・九九剣聖' };
+        if (ko >= 32 && acc >= 84) return { letter: 'A', title: '達人・紅蓮剣士' };
+        if (ko >= 16) return { letter: 'B', title: '一人前・鬼斬り侍' };
+        return { letter: 'C', title: '修行中・見習い剣士' };
+      }
+      if (ko >= 58 && acc >= 94) return { letter: 'S', title: '神域・九九剣聖' };
+      if (ko >= 36 && acc >= 85) return { letter: 'A', title: '達人・紅蓮剣士' };
+      if (ko >= 20) return { letter: 'B', title: '一人前・鬼斬り侍' };
       return { letter: 'C', title: '修行中・見習い剣士' };
     }
 
@@ -1837,10 +2021,10 @@
       }
 
       if (selectedMode === 'bossrush') {
-        if (koCount >= 10 && unlockItemIfNew('unlockedTreasures', 't_bossrush_clear')) {
+        if (koCount >= 20 && unlockItemIfNew('unlockedTreasures', 't_bossrush_clear')) {
           rewardsEarned.push('宝物「覇者討伐の黄金兜」');
         }
-        if (koCount >= 15 && unlockItemIfNew('unlockedSwords', 'rush_blade')) {
+        if (koCount >= 25 && unlockItemIfNew('unlockedSwords', 'rush_blade')) {
           rewardsEarned.push('魔剣「覇王の断罪刀」');
         }
         saveData.bossRushRanking.push({
@@ -1957,7 +2141,6 @@
         return;
       }
 
-      /* 妖怪図鑑（通常・超レア・隠し＋各段の主） */
       const allEntries = [
         ...YOKAI_CATALOG.map((y) => ({
           id: y.id,
@@ -1968,21 +2151,28 @@
         ...Object.values(BOSS_BY_DAN).map((b) => ({
           id: b.id,
           name: b.name,
-          sub: `段の主（HP ${b.maxHp}）`,
+          sub: `${b.sub}（HP ${b.maxHp}）`,
           svg: b.svg
+        })),
+        ...Object.values(SPECIAL_BOSSES).map((sb) => ({
+          id: sb.id,
+          name: sb.name,
+          sub: sb.sub,
+          svg: sb.svg
         }))
       ];
 
       const seenCount = allEntries.filter((x) => saveData.seenYokaiIds.includes(x.id)).length;
       const summary = document.createElement('div');
-      summary.className = 'text-xs font-bold text-[#FFD166]';
-      summary.textContent = `出会った妖怪：${seenCount} / ${allEntries.length}`;
+      summary.className = 'text-xs font-bold text-[#FFD166] flex items-center justify-between';
+      summary.innerHTML = `<span>出会った妖怪：${seenCount} / ${allEntries.length}</span><span class="text-[10px] text-[#9AA5C4]">累計討伐：${saveData.totalKoAllTime}体</span>`;
       el.collectionBodyArea.appendChild(summary);
 
       const yGrid = document.createElement('div');
       yGrid.className = 'grid grid-cols-2 gap-2';
       allEntries.forEach((entry) => {
         const seen = saveData.seenYokaiIds.includes(entry.id);
+        const kills = saveData.yokaiKillCounts[entry.id] || 0;
         const box = document.createElement('div');
         box.className = `rounded-xl p-2 border flex flex-col items-center text-center ${
           seen ? 'bg-[#171D2E] border-[#E5B24C]/70' : 'bg-[#0E121D] border-[#232B45] opacity-60'
@@ -1991,6 +2181,7 @@
           ${seen ? entry.svg : '<div class="w-20 h-20 flex items-center justify-center text-2xl font-black text-[#6E7896]">？</div>'}
           <div class="text-xs font-black text-[#FFF7E2] mt-0.5">${seen ? entry.name : '未遭遇'}</div>
           <div class="text-[9px] text-[#9AA5C4]">${entry.sub}</div>
+          <div class="text-[9px] text-[#FFD166] mt-0.5">${seen ? `撃破数：${kills}` : '未記録'}</div>
         `;
         yGrid.appendChild(box);
       });
