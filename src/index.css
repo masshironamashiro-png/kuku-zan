@@ -1,0 +1,308 @@
+@import "tailwindcss";
+
+:root {
+  --sumi-black: #090A0F;
+  --sumi-deep: #11141E;
+  --kinpaku: #E5B24C;
+  --kinpaku-dark: #8E651B;
+  --guren: #D92B2B;
+  --guren-dark: #750E0E;
+  --washi-text: #F5EFE2;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Zen Maru Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--sumi-black);
+  background-image:
+    radial-gradient(circle at 75% 18%, rgba(229, 178, 76, 0.14), transparent 42%),
+    radial-gradient(circle at 22% 75%, rgba(217, 43, 43, 0.16), transparent 48%),
+    linear-gradient(180deg, #090A0F 0%, #121520 100%);
+  color: var(--washi-text);
+  margin: 0;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+.font-wafu {
+  font-family: 'Shippori Mincho', serif;
+}
+
+ruby {
+  ruby-align: center;
+}
+
+ruby rt {
+  font-size: 0.52em;
+  color: #E5C17A;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stage Themes */
+.stage-theme-moon {
+  background: radial-gradient(circle at 78% 22%, rgba(255, 226, 148, 0.25), transparent 36%),
+              linear-gradient(180deg, #0B1021 0%, #17213B 62%, #24151D 100%);
+}
+.stage-theme-guren {
+  background: radial-gradient(circle at 50% 30%, rgba(229, 46, 45, 0.34), transparent 55%),
+              linear-gradient(180deg, #16090D 0%, #2E1016 58%, #12090C 100%);
+}
+.stage-theme-bamboo {
+  background: radial-gradient(circle at 25% 20%, rgba(110, 214, 168, 0.18), transparent 42%),
+              linear-gradient(180deg, #0B1A17 0%, #122B24 62%, #0A1412 100%);
+}
+.stage-theme-abyss {
+  background: radial-gradient(circle at 50% 25%, rgba(168, 92, 255, 0.25), transparent 52%),
+              linear-gradient(180deg, #0D091A 0%, #1B1233 62%, #0B0814 100%);
+}
+.stage-theme-boss {
+  background: radial-gradient(circle at 50% 25%, rgba(255, 68, 51, 0.48), transparent 55%),
+              linear-gradient(180deg, #1A0508 0%, #3B0B11 55%, #120406 100%);
+}
+.stage-theme-divine {
+  background: radial-gradient(circle at 50% 25%, rgba(255, 232, 163, 0.44), rgba(124, 246, 255, 0.18) 45%, transparent 72%),
+              linear-gradient(180deg, #141026 0%, #2A1D42 55%, #0E0B1A 100%);
+}
+
+/* Slash & Particle VFX */
+@keyframes slashSweepA {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-28deg) scale(0.2); }
+  22% { opacity: 1; transform: translate(-50%, -50%) rotate(-28deg) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(-28deg) scale(1.8); }
+}
+
+@keyframes slashSweepB {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(34deg) scale(0.2); }
+  25% { opacity: 1; transform: translate(-50%, -50%) rotate(34deg) scale(1.25); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(34deg) scale(1.75); }
+}
+
+@keyframes slashSweepC {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(4deg) scale(0.2); }
+  25% { opacity: 1; transform: translate(-50%, -50%) rotate(4deg) scale(1.3); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(4deg) scale(1.85); }
+}
+
+@keyframes ougiRingBurst {
+  0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.25); }
+  60% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.35); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); }
+}
+
+@keyframes sparkScatter {
+  0% { opacity: 1; transform: translate(-50%, -50%) translate(0, 0) scale(1.35) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--tx), var(--ty)) scale(0.15) rotate(160deg); }
+}
+
+@keyframes bigShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  15% { transform: translate(-10px, -4px) rotate(-1.2deg); }
+  35% { transform: translate(10px, 4px) rotate(1.2deg); }
+  55% { transform: translate(-7px, 3px) rotate(-0.7deg); }
+  75% { transform: translate(6px, -2px) rotate(0.6deg); }
+}
+
+@keyframes bossHitFlash {
+  0% { filter: brightness(2.6) drop-shadow(0 0 24px #ffffff); transform: scale(0.94); }
+  100% { filter: brightness(1); transform: scale(1); }
+}
+
+@keyframes splitLeft {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(-28px, -10px) rotate(-14deg) scale(0.82); }
+}
+
+@keyframes splitRight {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(28px, 12px) rotate(14deg) scale(0.82); }
+}
+
+@keyframes floatScore {
+  0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+  22% { opacity: 1; transform: translate(-50%, -8px) scale(1.12); }
+  100% { opacity: 0; transform: translate(-50%, -46px) scale(1); }
+}
+
+@keyframes cutinSlide {
+  0% { opacity: 0; transform: scale(0.75) skewX(-6deg); }
+  16% { opacity: 1; transform: scale(1.04) skewX(-3deg); }
+  84% { opacity: 1; transform: scale(1) skewX(0deg); }
+  100% { opacity: 0; transform: scale(1.12) skewX(4deg); }
+}
+
+@keyframes enemyFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+/* Cinematic Ougi Cutscene Keyframes */
+@keyframes ougiStageFade {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  86% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ougiCrestSpin {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3) rotate(-60deg); }
+  30% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.05) rotate(25deg); }
+  70% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.18) rotate(80deg); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.7) rotate(140deg); }
+}
+
+@keyframes ougiSlashMassive {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(0.05) scaleY(0.5); }
+  28% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(0.05) scaleY(0.5); }
+  46% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(1.35) scaleY(1.4); }
+  75% { opacity: 0.95; transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(1.6) scaleY(1.1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)) scaleX(1.9) scaleY(0.2); }
+}
+
+@keyframes ougiTitleSlam {
+  0% { opacity: 0; transform: scale(1.9) skewX(-8deg); filter: blur(6px); }
+  36% { opacity: 0; transform: scale(1.9) skewX(-8deg); filter: blur(6px); }
+  52% { opacity: 1; transform: scale(1) skewX(-3deg); filter: blur(0px); }
+  85% { opacity: 1; transform: scale(1.04) skewX(0deg); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+
+@keyframes ougiFlashWhite {
+  0%, 34% { opacity: 0; }
+  44% { opacity: 0.82; }
+  62% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@keyframes ougiFoxOrbit {
+  0% { opacity: 0; transform: rotate(var(--ang)) translateX(150px) scale(0.4); }
+  30% { opacity: 1; transform: rotate(calc(var(--ang) + 90deg)) translateX(95px) scale(1.2); }
+  60% { opacity: 1; transform: rotate(calc(var(--ang) + 210deg)) translateX(24px) scale(1.4); }
+  100% { opacity: 0; transform: rotate(calc(var(--ang) + 320deg)) translateX(220px) scale(0.3); }
+}
+
+@keyframes ougiLightningFlash {
+  0%, 30% { opacity: 0; transform: scaleY(0.2); }
+  42% { opacity: 1; transform: scaleY(1.1); }
+  52% { opacity: 0.4; }
+  60% { opacity: 1; }
+  100% { opacity: 0; transform: scaleY(1.2); }
+}
+
+.slash-beam {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 410px;
+  height: 12px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 35;
+}
+.slash-beam.a { animation: slashSweepA 0.36s cubic-bezier(0.14, 1, 0.3, 1) forwards; }
+.slash-beam.b { animation: slashSweepB 0.40s cubic-bezier(0.14, 1, 0.3, 1) forwards; }
+.slash-beam.c { animation: slashSweepC 0.44s cubic-bezier(0.14, 1, 0.3, 1) forwards; }
+
+.ougi-ring {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 240px;
+  height: 240px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 34;
+  animation: ougiRingBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.over-spark {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  pointer-events: none;
+  z-index: 36;
+  animation: sparkScatter 0.52s cubic-bezier(0.14, 1, 0.3, 1) forwards;
+}
+
+.big-shake {
+  animation: bigShake 0.32s ease-out;
+}
+
+.boss-hit-flash {
+  animation: bossHitFlash 0.24s ease-out;
+}
+
+.split-left {
+  animation: splitLeft 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.split-right {
+  animation: splitRight 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.float-score {
+  position: absolute;
+  left: 50%;
+  top: 16%;
+  pointer-events: none;
+  white-space: nowrap;
+  font-weight: 900;
+  z-index: 38;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  animation: floatScore 0.72s ease-out forwards;
+}
+
+.boss-cutin-overlay {
+  animation: cutinSlide 1.45s ease-in-out forwards;
+}
+
+.enemy-idle {
+  animation: enemyFloat 2.4s ease-in-out infinite;
+}
+
+.ougi-stage-overlay {
+  animation: ougiStageFade 1.45s ease-in-out forwards;
+}
+
+.ougi-crest-spin {
+  animation: ougiCrestSpin 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ougi-slash-massive {
+  animation: ougiSlashMassive 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ougi-title-slam {
+  animation: ougiTitleSlam 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ougi-flash-white {
+  animation: ougiFlashWhite 1.45s ease-out forwards;
+}
+
+.ougi-fox-orb {
+  animation: ougiFoxOrbit 1.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ougi-lightning {
+  animation: ougiLightningFlash 1.45s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .big-shake,
+  .enemy-idle,
+  .slash-beam,
+  .over-spark,
+  .ougi-ring {
+    animation-duration: 0.01ms !important;
+  }
+}

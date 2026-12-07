@@ -1,0 +1,6 @@
+{
+  "name": "九九斬 ― 和風紅蓮討伐版",
+  "description": "刀の鍔を模した円形テンキーで妖怪を斬り伏せる、爽快和風九九アクション学習ゲーム。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
